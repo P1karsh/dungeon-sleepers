@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/dungeon-sleepers.html" },
+    { "source": "/api/:path*", "destination": "/api?path=:path*" }
+  ]
+}

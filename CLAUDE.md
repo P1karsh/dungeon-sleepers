@@ -27,27 +27,29 @@ Procrastination and poor sleep feed each other, especially for students. The gam
 Pixel art drawn on canvas from string-grid sprites, with a dreamy night palette (purple, pink, mint, ember orange) and fonts Press Start 2P and VT323. The same style as my personal memory-bank website. There is a light "dawn" theme for light mode.
 
 ## Current state
-- Five monster types (slime, ghost, bat, mushroom, skull), picked by task id, each with a silly name ("Sleepy Slime")
-- Idle animations at about 10 fps (bobbing hero and monsters, flapping bat, flickering fire, drifting z's, twinkling stars), a hit flash with a damage number, and a poof when a monster is defeated. All motion is off with `prefers-reduced-motion`.
-- Camp scene where on-time campers sleep under blankets with floating z's, and late ones stay up with a glowing phone
-- Morning recap cutscene: the sky turns to dawn, on-time campers wake refreshed, late ones doze off, the fire settles at its new size, and the recap lines appear one by one (skippable)
-- On time = from 3 hours before bedtime up to 30 minutes after. Turning in early is labelled "turned in early"; earlier than that is treated as a misclick.
-- "Last 7 nights" chart in the Camp tab (display only, it never affects the game)
-- Sound effects and a lullaby made with the Web Audio API, both off by default
-- The focus timer stores when the fight ends, so it stays accurate in background tabs and survives a reload
-- Progress saved in localStorage
+- **World:** a pseudo-3D (3/4 view) tile engine on canvas, inspired by the Mystery Dungeon games: walls with raised tops and front faces, contact shadows, row-by-row depth sorting, stepped pixel lighting, and fog of war (a room lights up fully when you enter it, corridors only nearby). The canvas is drawn small and scaled up by a whole number so pixels stay crisp.
+- **Camp hub:** a walkable map with the task board, cave mouth (pick a dungeon), four tents, the campfire, a signpost (camp and friends) and a pond (hero editor). Sky and darkness follow the real clock, and the fire lights more of the camp the more people slept on time.
+- **Dungeons:** each task is a dungeon. Its theme (Mossy Burrow, Hushed Halls, Echo Cave, Spore Grove, Bone Stairs) comes from its monster type. Floors are generated from a seed (rooms on a 3x2 grid joined by corridors), with a minimap, a floor banner, dream shards to pick up and harmless "distraction" minions (Ping Bat, Doomscroll Slime, Snack Ghost) to shoo away. Campmates follow you as a party, and you swap places when you walk into one. Tap-to-walk pathfinding and a "Find boss" auto-walk.
+- **Focus = boss fight:** bump the boss to start a 25-minute session (focus card, optional calm screen, retreat). Each hit uses the rested/tired multiplier, the camp bonus and a party bonus of +10% per campmate focusing at the same time (max +30%). A boss that survives flees and leaves stairs to the next floor (task.floor). The fight stores its end time, so it survives reloads and background tabs.
+- **Levels and the story:** every floor cleared (a focus session that lands, whether the boss flees or is defeated) is a level. Each level turns up the next of 10 artifacts (`ARTIFACTS` in the game file), the lost belongings of Wren, the camp's old Keeper of the Night Lantern, who went down chasing "just one more floor". The text is in one list so it's easy to rewrite. After the 10th, the Campfire reveals it is Wren (`STORY_ENDING`). A Journal panel rereads found artifacts. Levels keep counting after the story ends. Your level shows in the HUD and to campmates, and finds go in the camp log.
+- **Hero editor:** a 16x16 pixel editor (pen, eraser, fill, mirror, undo, presets). Sprites are 256 hex digits indexing a fixed 16-colour palette, and they sync to campmates.
+- **Night and morning:** Lights out sends you to your tent. On-time campers sleep in their tents with z's, late ones stay up with a glowing phone. Wake up plays a dawn cutscene with recap lines from the campfire in a dialogue box. On time = from 3 hours before bedtime up to 30 minutes after. Optional bedtime reminder 30 minutes before.
+- "Last 7 nights" chart in the Night panel (display only), sound effects and lullabies (camp and dungeon) from Web Audio, off by default. All motion is reduced under `prefers-reduced-motion`. Progress saved in localStorage.
 
 ## Shared camps (`server.js`)
-- Zero-dependency Node server (`node server.js`, port 3000) that serves the game and stores camps in `data/camps.json` (gitignored)
-- Start a camp to get a 5-letter code and an invite link (`?camp=CODE`). Up to 4 campers.
-- Each player has a public id and a secret kept in their browser, so nobody can check in for someone else. The server trusts the on-time result the client sends.
-- The camp bonus needs everyone in the camp on time, with at least 2 campers. The fire scales with the share on time. Friends who never check in count as not on time.
-- When the game is opened as a plain file, or before you join a camp, the three practice friends (Mira, Sam, Jo; 65% on time) fill the camp.
+- All camp rules live in `lib/camps.js`, shared by `server.js` (local play) and `api/index.js` (a Vercel function; `vercel.json` rewrites `/api/*` to it with the rest of the path in `?path=`).
+- Storage (`lib/store.js`): Upstash Redis over its REST API on Vercel (`UPSTASH_REDIS_REST_URL`/`_TOKEN` or `KV_REST_API_URL`/`_TOKEN`), or an in-memory stand-in for the same Redis commands that saves to `data/store.json` locally. On Vercel without a database, shared camps are switched off (health returns 503) and the game falls back to the practice friends.
+- Each camp is a few small Redis keys (players, nights, feed, seen, activity, version), so simultaneous actions don't overwrite each other. Camps expire after 30 days without changes.
+- Browsers poll every 4 seconds (30 when the tab is hidden). Every change bumps the camp's version, and a poll only re-reads the whole camp when the version moved; otherwise it returns "last seen" times, and the browser works out who's online (seen in the last 75 seconds) and whose activity still shows. Cheers and "time for bed" nudges (1 per minute per pair) wait in an inbox until the next poll.
+- Start a camp to get a 5-letter code and an invite link (`?camp=CODE`). Up to 4 campers. Each player has a public id and a secret kept in their browser.
+- Check-ins are judged by the server's clock in the player's time zone. Demo mode can still force the result, and such check-ins are marked `demo`.
+- The camp bonus needs everyone in the camp on time, with at least 2 campers. Friends who never check in count as not on time. Simple per-IP rate limiting on POSTs.
+- When the game is opened as a plain file, or before you join a camp, the three practice friends (Mira, Sam, Jo; 65% on time, and they sometimes join your focus sessions) fill the camp.
 
 ## Ideas for next steps
-- Host the server somewhere public for the demo (Render, Fly.io, Railway or similar)
-- Notifications or reminders near bedtime
-- A proper "dawn" palette for the canvas in light mode
+- Deploy to Vercel with an Upstash Redis database (steps in the README)
+- Spend dream shards on cosmetics (hats, tent colours)
+- Push notifications for bedtime nudges when the tab is closed (needs a service worker)
 
 ## Working preferences
 - Keep the code readable and human-looking: clear names, simple structure, and comments only where something isn't obvious.
