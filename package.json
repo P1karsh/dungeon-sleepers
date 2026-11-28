@@ -4,9 +4,9 @@
   "private": true,
   "description": "A cooperative pixel-art game that links focus and sleep.",
   "scripts": {
-    "start": "node server.js"
+    "local": "node server.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   }
 }
