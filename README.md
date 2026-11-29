@@ -16,11 +16,13 @@ A cooperative pixel-art game for HackTheBurgh that links focus and sleep. Beat t
 ## How it works
 
 1. **Make your hero.** Draw a 16×16 sprite or start from a preset. Friends see it at camp and in their dungeons.
-2. **Day:** pin tasks on the board. Each one sends a monster into the cave, with HP equal to its minutes. Explore the dungeon (rooms, corridors, distractions to shoo away, dream shards), then bump the boss to start a 25-minute focus session. If it survives, it flees down the stairs to the next floor.
-3. **Levels and the story:** every floor you clear is a level, and each level turns up one of Wren's lost things. Collect all 10 to learn what happened to the camp's old Keeper of the Night Lantern. Reread them any time in the **Journal**.
+2. **Day:** pin tasks on the board. Each one sends a monster into the cave, with HP equal to its minutes. Explore the dungeon (rooms, corridors, distractions to shoo away, dream shards), then bump the boss. Pick a 10, 25 or 45-minute session, tick a few quick prep habits for bonus damage, and focus. Every minute is one point of damage. If the boss survives, it flees down the stairs to the next floor.
+3. **Levels, badges and the story:** every floor you clear is a level. Every 10 levels earns a better badge, shown over your hero's head for the whole camp to see, and about every 10 levels one of Wren's lost things turns up. Collect all 10 to learn what happened to the camp's old Keeper of the Night Lantern. The **Journal** has your badges and the story so far, and the **Camp** panel ranks everyone by level.
 4. **Focus together:** each campmate focusing at the same time adds +10% damage (up to +30%).
-5. **Night:** set a bedtime and head to your tent (**Lights out**). Up to 30 minutes after bedtime counts as on time, and so does turning in early. With a shared camp, the server timestamps the check-in.
-6. **Morning:** press **Wake up** for the dawn recap. On time means rested (full damage), late means tired (60%). When the whole camp is on time, everyone gets +20% and the fire roars.
+5. **Night:** pick a sleep goal (7 to 9½ hours) and a goal bedtime for each night of the week, then head to your tent (**Lights out**). Past your bedtime the camp gets sleepy and gently asks if you'd rather go to bed than start another session.
+6. **Morning:** press **Wake up**. After a short dream, the dawn recap shows how long everyone slept. Hours count most: meeting your sleep goal means full damage, and each hour short takes a little off, down to 60%. Making your bedtime adds +10%. When the whole camp meets their sleep goals, everyone gets +20% and the fire roars. Meeting your goal also leaves a **dream chest** by your tent, fuller when more of the camp slept well, and now and then holding something you can't buy.
+7. **Spend your shards** at the market stall by the campfire: tea, lantern oil and bookmarks, plus hats, pets that follow you around, and tent colours your campmates can see.
+8. **The weekly camp goal:** clear floors and get good nights' sleep together. Hit the week's target (your camp can change it) and everyone unlocks a new campfire colour.
 
 Only last night counts, so there are no streaks to lose.
 
@@ -30,7 +32,7 @@ Arrow keys or WASD to walk, Space or Enter to talk and use things. On a phone, t
 
 ## Demo tips
 
-Under **Options**, turn on **Demo mode** for 5-second focus sessions and a "pretend on time / late" choice at bedtime.
+Under **Options**, turn on **Demo mode** for 5-second focus sessions, plus "pretend on time / late" and "pretend I slept N hours" choices in the Night panel. Set a small weekly goal (1 floor and 1 good night each) in the Camp panel to show the goal finishing.
 
 ## Deploying to Vercel
 
