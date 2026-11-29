@@ -371,6 +371,68 @@
     .banner span { font-family: 'Press Start 2P', monospace; font-size: 12px; color: #ff9ec4; }
     .banner.fading { opacity: 0; }
 
+    /* ---------- Flourish: VICTORY!, LEVEL 12, NEW BADGE! ---------- */
+    .flourish {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 22%;
+      z-index: 15;
+      text-align: center;
+      pointer-events: none;
+    }
+    .flourish b {
+      display: block;
+      font-family: 'Press Start 2P', monospace;
+      font-weight: 400;
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: #fff3a0;
+      text-shadow: 3px 3px 0 #1a1640, -2px -2px 0 #1a1640, 2px -2px 0 #1a1640, -2px 2px 0 #1a1640;
+    }
+    .flourish span {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #ff9ec4;
+      text-shadow: 2px 2px 0 #1a1640;
+    }
+    .flourish canvas { width: 54px; height: 54px; image-rendering: pixelated; margin-bottom: 8px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flourish.show { animation: flourish-pop 1.7s ease-out forwards; }
+      @keyframes flourish-pop {
+        0% { transform: scale(0.3); opacity: 0; }
+        12% { transform: scale(1.18); opacity: 1; }
+        22% { transform: scale(1); }
+        80% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-14px); }
+      }
+    }
+
+    /* ---------- Badges and ranks ---------- */
+    .chip.lv { display: inline-flex; align-items: center; }
+    .badge-icon { width: 18px; height: 18px; image-rendering: pixelated; margin-right: 3px; }
+    .badge-card { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+    .badge-card canvas { width: 54px; height: 54px; image-rendering: pixelated; flex: none; }
+    .badge-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .badge-strip canvas { width: 27px; height: 27px; image-rendering: pixelated; background: none; }
+    .badge-strip canvas.locked { filter: grayscale(1) brightness(0.55); opacity: 0.6; }
+    .ranks > li .thumb { width: 27px; height: 27px; background: none; }
+    .ranks .rank { font-family: 'Press Start 2P', monospace; font-size: 11px; width: 34px; flex: none; color: var(--dim); }
+    .ranks > li.first .rank { color: #ffd166; }
+    .ranks > li.me .name { color: var(--pink); }
+
+    /* ---------- Camp goal and market stall ---------- */
+    .goal-card { display: flex; gap: 12px; align-items: center; }
+    .goal-card canvas { width: 48px; height: 48px; image-rendering: pixelated; flex: none; }
+    .goal-card .name { display: block; }
+    .goal-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
+    .bar.sleep > i { background: #b58cff; }
+    #shop-list > h3:first-child { margin-top: 4px; }
+    .list > li.locked .thumb { opacity: 0.75; }
+    .list > li.locked .name, .list > li.locked .chip { color: var(--dim); }
+
     /* ---------- Panels ---------- */
     dialog.sheet {
       padding: 0;
@@ -411,6 +473,8 @@
     .meta { display: block; color: var(--dim); font-size: 18px; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     #journal-list > li { align-items: flex-start; }
+    .prep-hit { margin: 14px 0 10px; color: var(--mint); }
+    #prep-lengths button[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
     #journal-list .story { margin: 4px 0 0; }
     #journal-list > li.locked .name { color: var(--dim); }
 
@@ -448,15 +512,27 @@
       margin: 8px 0;
     }
     .night { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .night-blocks { display: flex; flex-direction: column-reverse; gap: 2px; min-height: 54px; }
-    .block { width: 22px; height: 12px; border: 2px solid var(--line); border-radius: 2px; }
-    .block.you { background: var(--pink); border-color: var(--pink); }
-    .block.friend { background: var(--mint); border-color: var(--mint); }
+    .night-bar { position: relative; width: 22px; height: 66px; border: 2px solid var(--line); border-radius: 3px; overflow: hidden; }
+    .night-bar > i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--pink); }
+    .night-bar > i.short { background: var(--ember); opacity: 0.75; }
+    .night-bar > b { position: absolute; left: 0; right: 0; height: 2px; background: var(--mint); }
+    .night-hours { font-size: 17px; }
+    .night-extra { font-size: 15px; min-height: 17px; color: var(--mint); letter-spacing: 1px; }
+    .moon { color: var(--butter); }
     .night-day { color: var(--dim); font-size: 17px; }
-    .night-you { font-size: 17px; }
     .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--dim); font-size: 18px; }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .legend .block { width: 14px; height: 10px; }
+    .swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+    .swatch.well { background: var(--pink); }
+    .swatch.short { background: var(--ember); opacity: 0.75; }
+    .swatch.goal { height: 2px; background: var(--mint); }
+    .legend .dots { color: var(--mint); }
+
+    .bedtimes { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 6px 12px; margin: 4px 0 8px; }
+    .bedtimes label { display: flex; align-items: center; gap: 6px; }
+    .bedtimes label span { width: 38px; color: var(--dim); }
+    .bedtimes label.tonight span { color: var(--pink); }
+    .bedtimes input { flex: 1; min-width: 0; }
 
     .countdown { font-size: 22px; margin: 8px 0 12px; }
 
@@ -579,6 +655,12 @@
   <span id="talk-next" class="talk-next" aria-hidden="true">▼</span>
 </div>
 
+<div id="flourish" class="flourish hidden" aria-live="polite">
+  <canvas id="flourish-badge" width="54" height="54"></canvas>
+  <b id="flourish-title"></b>
+  <span id="flourish-sub"></span>
+</div>
+
 <div id="banner" class="banner hidden" aria-live="polite"><div><b id="banner-title"></b><span id="banner-sub"></span></div></div>
 
 <!-- ===== Task board ===== -->
@@ -606,32 +688,67 @@
 <dialog id="panel-night" class="window sheet" aria-labelledby="night-title">
   <header><h2 id="night-title">Tonight</h2><button class="small" data-close>Close</button></header>
   <div class="body">
+    <p id="countdown" class="countdown"></p>
+    <p id="wake-plan" class="hint"></p>
     <div class="row">
-      <label>Bedtime <input type="time" id="bedtime" value="23:00"></label>
-      <label id="force-row" class="hidden">Demo
+      <button id="lights-out" class="primary big">Lights out</button>
+      <button id="wake-up" class="primary big hidden pulse">Wake up</button>
+    </div>
+    <div id="force-row" class="row hidden">
+      <label>Demo bedtime
         <select id="force-result">
           <option value="auto">Use real time</option>
           <option value="on-time">Pretend on time</option>
           <option value="late">Pretend late</option>
         </select>
       </label>
-    </div>
-    <p id="countdown" class="countdown"></p>
-    <div class="row">
-      <button id="lights-out" class="primary big">Lights out</button>
-      <button id="wake-up" class="primary big hidden pulse">Wake up</button>
+      <label>Demo sleep
+        <select id="force-hours">
+          <option value="auto">Use real time</option>
+          <option value="5">Pretend 5 hours</option>
+          <option value="6.5">Pretend 6½ hours</option>
+          <option value="8">Pretend 8 hours</option>
+          <option value="9">Pretend 9 hours</option>
+        </select>
+      </label>
     </div>
     <ul id="tonight-list" class="list"></ul>
-    <p class="hint">On time means up to 30 minutes after your bedtime, and turning in early always counts. Only last night counts, so one late night never ruins your week.</p>
+
+    <h3>Sleep goal</h3>
+    <label class="row">Hours of sleep
+      <select id="sleep-goal">
+        <option value="7">7 hours</option>
+        <option value="7.5">7½ hours</option>
+        <option value="8">8 hours</option>
+        <option value="8.5">8½ hours</option>
+        <option value="9">9 hours</option>
+        <option value="9.5">9½ hours</option>
+      </select>
+    </label>
+    <p class="hint">Hours count most. Meet your goal for full rest and a dream chest in the morning. Each hour short takes a little off your hits, down to 60%. Sleeping past your goal is fine, it just doesn't add more.</p>
+
+    <h3>Goal bedtimes</h3>
+    <div id="bedtimes" class="bedtimes">
+      <label data-day="1"><span>Mon</span><input type="time" data-day="1" aria-label="Monday bedtime"></label>
+      <label data-day="2"><span>Tue</span><input type="time" data-day="2" aria-label="Tuesday bedtime"></label>
+      <label data-day="3"><span>Wed</span><input type="time" data-day="3" aria-label="Wednesday bedtime"></label>
+      <label data-day="4"><span>Thu</span><input type="time" data-day="4" aria-label="Thursday bedtime"></label>
+      <label data-day="5"><span>Fri</span><input type="time" data-day="5" aria-label="Friday bedtime"></label>
+      <label data-day="6"><span>Sat</span><input type="time" data-day="6" aria-label="Saturday bedtime"></label>
+      <label data-day="0"><span>Sun</span><input type="time" data-day="0" aria-label="Sunday bedtime"></label>
+    </div>
+    <div class="row"><button id="same-bedtime" class="small">Use tonight's time every night</button></div>
+    <p class="hint">Turning in by your goal bedtime adds +10% on top. Up to 30 minutes after it counts, and so does turning in early. Only last night counts, so one late night never ruins your week.</p>
 
     <h3>Last 7 nights</h3>
     <div id="history"></div>
     <div class="legend" aria-hidden="true">
-      <span><i class="block you"></i>You on time</span>
-      <span><i class="block friend"></i>Friend on time</span>
-      <span><i class="block"></i>Late or missing</span>
+      <span><i class="swatch well"></i>Met your goal</span>
+      <span><i class="swatch short"></i>Short night</span>
+      <span><i class="swatch goal"></i>Your goal</span>
+      <span><b class="moon">☾</b>Made your bedtime</span>
+      <span><b class="dots">•</b>Friend slept well</span>
     </div>
-    <p class="hint">Just for looking back. Only last night changes the game.</p>
   </div>
 </dialog>
 
@@ -665,6 +782,32 @@
 
     <p id="party-message" class="hint"></p>
 
+    <div id="goal-section">
+      <h3>This week's camp goal</h3>
+      <div class="goal-card">
+        <canvas id="goal-art" width="48" height="48"></canvas>
+        <div class="info">
+          <span id="goal-reward" class="name"></span>
+          <span class="goal-line">Floors cleared <b id="goal-floors"></b></span>
+          <div class="bar"><i id="goal-floors-bar"></i></div>
+          <span class="goal-line">Good nights <b id="goal-nights"></b></span>
+          <div class="bar sleep"><i id="goal-nights-bar"></i></div>
+          <span id="goal-meta" class="meta"></span>
+        </div>
+      </div>
+      <div class="row"><button id="goal-change" class="small">Change goal</button></div>
+      <div id="goal-edit" class="row hidden">
+        <label>Floors each <select id="goal-floors-input"></select></label>
+        <label>Good nights each <select id="goal-nights-input"></select></label>
+        <button id="goal-save" class="small primary">Save</button>
+        <button id="goal-cancel" class="small">Cancel</button>
+      </div>
+    </div>
+
+    <h3>Camp ranks</h3>
+    <ul id="ranks" class="list ranks"></ul>
+    <p id="rank-nudge" class="hint"></p>
+
     <h3>Campmates</h3>
     <ul id="members" class="list"></ul>
 
@@ -675,12 +818,49 @@
   </div>
 </dialog>
 
+<!-- ===== Get ready (before a focus session) ===== -->
+<dialog id="panel-prep" class="window sheet" aria-labelledby="prep-title">
+  <header><h2 id="prep-title">Get ready</h2><button class="small" data-close>Not yet</button></header>
+  <div class="body">
+    <p id="prep-boss"></p>
+    <h3>How long?</h3>
+    <div id="prep-lengths" class="row" role="group" aria-label="Session length"></div>
+    <p class="hint">Every minute you focus is one point of damage. Short sprints count too.</p>
+    <h3>Quick prep, +5% each</h3>
+    <div id="prep-steps"></div>
+    <label id="prep-tea-row" class="check hidden"><input type="checkbox" id="prep-tea"> <span>Drink a Warm Tea, +15% (<span id="prep-tea-count"></span>)</span></label>
+    <p id="prep-hit" class="prep-hit"></p>
+    <div class="row"><button id="prep-start" class="primary big">Focus!</button></div>
+  </div>
+</dialog>
+
+<!-- ===== Market stall ===== -->
+<dialog id="panel-shop" class="window sheet" aria-labelledby="shop-title">
+  <header><h2 id="shop-title">Market stall</h2><button class="small" data-close>Close</button></header>
+  <div class="body">
+    <p id="shop-shards"></p>
+    <p class="hint">Dream shards turn up on dungeon floors, when you shoo distractions, in a defeated boss's lair and in morning dream chests.</p>
+    <div id="shop-list"></div>
+    <p id="shop-message" class="hint"></p>
+  </div>
+</dialog>
+
 <!-- ===== Journal: levels and Wren's story ===== -->
 <dialog id="panel-journal" class="window sheet" aria-labelledby="journal-title">
   <header><h2 id="journal-title">Journal</h2><button class="small" data-close>Close</button></header>
   <div class="body">
+    <div class="badge-card">
+      <canvas id="journal-badge-art" width="54" height="54"></canvas>
+      <div class="info">
+        <span id="journal-badge-name" class="name"></span>
+        <div class="bar" style="display:block"><i id="journal-badge-bar"></i></div>
+        <span id="journal-badge-next" class="meta"></span>
+      </div>
+    </div>
+    <div id="badge-strip" class="badge-strip"></div>
+    <p class="hint">Every floor you clear is a level. A better badge every 10 levels, and every 10 or so, one of Wren's lost things turns up.</p>
+    <h3>Wren's things</h3>
     <p id="journal-progress"></p>
-    <p class="hint">Every floor you clear in a dungeon is a level, and each level turns up one of Wren's lost things.</p>
     <ul id="journal-list" class="list"></ul>
     <div id="journal-ending" class="hidden">
       <h3>The Campfire</h3>
@@ -734,7 +914,7 @@
     <label class="check"><input type="checkbox" id="set-reminders"> Remind me 30 minutes before bedtime</label>
 
     <h3>Demo mode</h3>
-    <label class="check"><input type="checkbox" id="set-demo"> 5-second focus sessions, and a "pretend on time or late" option at bedtime</label>
+    <label class="check"><input type="checkbox" id="set-demo"> 5-second focus sessions, and "pretend" choices for your bedtime and hours slept</label>
     <p class="hint">For showing the whole loop in a couple of minutes.</p>
 
     <h3>Controls</h3>
@@ -749,10 +929,19 @@
 // Settings
 // ===============================================================
 const FOCUS_MINUTES = 25;
+const SESSION_LENGTHS = [10, 25, 45];   // minutes you can pick before a fight; damage = minutes
+const PREP_BONUS_EACH = 0.05;           // per prep habit ticked before a fight
+const TEA_BONUS = 0.15;
 const DEMO_SECONDS = 5;
 const ON_TIME_WINDOW = 30;     // minutes after bedtime that still count
 const EARLY_WINDOW = 180;      // how early you can turn in and still count
 const HISTORY_NIGHTS = 7;
+const SLEEP_GOALS = [7, 7.5, 8, 8.5, 9, 9.5];   // hours; nothing under 7, so sleeping less never pays
+const DEFAULT_SLEEP_GOAL = 8;
+const SLEEP_GRACE = 0.25;      // within 15 minutes of your goal counts as meeting it
+const MIN_REST = 60;           // rest after a very short night, in %
+const SHORT_NIGHT_SPAN = 3;    // hours short of your goal where rest bottoms out
+const BEDTIME_BONUS = 0.1;     // a small extra for turning in on time; the hours count most
 const PARTY_BONUS_EACH = 0.1;  // per friend focusing at the same time
 const MAX_PARTY_BONUS = 0.3;
 const MORNING_GLOW_MS = 10 * 60 * 1000;
@@ -990,7 +1179,9 @@ const ICONS = {
   settings: art(['...ff...', '.f.ff.f.', '..ffff..', 'fff11fff', 'fff11fff', '..ffff..', '.f.ff.f.', '...ff...'], 8),
   seek: art(['.......e', '......e.', '.....e..', '....e...', '.7.e....', '..7.....', '.d.7....', 'd.......'], 8),
   wake: art(['...88...', '.8.88.8.', '..8888..', '88888888', '88888888', '..8888..', '.8.88.8.', '...88...'], 8),
-  journal: art(['.1111111', '1d55555d', '1d5eee5d', '1d55555d', '1d5ee55d', '1d55555d', '1ddddddd', '.1111111'], 8)
+  journal: art(['.1111111', '1d55555d', '1d5eee5d', '1d55555d', '1d5ee55d', '1d55555d', '1ddddddd', '.1111111'], 8),
+  lantern: art(['...dd...', '..1881..', '.188881.', '.188881.', '.177771.', '..1111..', '........', '........'], 8),
+  chest: art(['........', '.111111.', '1dddddd1', '1dddddd1', '11188111', '1dd88dd1', '1dddddd1', '11111111'], 8)
 };
 
 // each task becomes one of these, picked by its id. float = how high it hovers
@@ -1223,10 +1414,326 @@ const STORY_ENDING = [
   'Thank you for bringing my things home. Now go to bed. I mean that kindly.'
 ];
 
+// ===============================================================
+// Badges and the climb
+// Every 10 levels earns a better badge, shown over your hero's head.
+// Wren's things turn up roughly every 10 levels, a couple either way.
+// ===============================================================
+const LEVELS_PER_BADGE = 10;
+const ARTIFACT_EVERY = 10;
+const ARTIFACT_SPREAD = 2;        // a find can come this many levels early or late
+const DEMO_ARTIFACT_EVERY = 3;    // demo mode shows the story much sooner
+const SHARDS_PER_LEVEL = 2;
+const SHARDS_PER_BADGE = 10;
+
+// 9x9 badge shapes. R = rim, F = fill, S = symbol, 1 = outline.
+const BADGE_SHAPES = {
+  sprout: [
+    '.11...11.',
+    '1FF1.1FF1',
+    '1FRF1FRF1',
+    '.1FRRRF1.',
+    '..11R11..',
+    '...1R1...',
+    '..1RRR1..',
+    '..11111..'
+  ],
+  medal: [
+    '..11111..',
+    '.1RRRRR1.',
+    '1RFFFFFR1',
+    '1RFFSFFR1',
+    '1RFSSSFR1',
+    '1RFFSFFR1',
+    '1RFFFFFR1',
+    '.1RRRRR1.',
+    '..11111..'
+  ],
+  shield: [
+    '111111111',
+    '1RRRRRRR1',
+    '1RFFSFFR1',
+    '1RFSSSFR1',
+    '1RFFSFFR1',
+    '1RFFFFFR1',
+    '.1RFFFR1.',
+    '..1RFR1..',
+    '...111...'
+  ],
+  star: [
+    '....1....',
+    '...1R1...',
+    '1111F1111',
+    '1RFFSFFR1',
+    '.1RFSFR1.',
+    '..1FFF1..',
+    '.1RF1FR1.',
+    '.1R1.1R1.',
+    '.11...11.'
+  ],
+  crown: [
+    '1...1...1',
+    '1S.1S1.S1',
+    '1R11F11R1',
+    '1RFFFFFR1',
+    '1RFSFSFR1',
+    '1RFFFFFR1',
+    '111111111'
+  ]
+};
+
+const BADGES = [
+  { name: 'Sprout', shape: 'sprout', colors: { R: 'a', F: '9', S: '9' } },
+  { name: 'Bronze', shape: 'medal', colors: { R: 'd', F: '7', S: 'c' } },
+  { name: 'Silver', shape: 'medal', colors: { R: 'f', F: 'e', S: '4' } },
+  { name: 'Gold', shape: 'shield', colors: { R: '7', F: '8', S: 'e' } },
+  { name: 'Crystal', shape: 'shield', colors: { R: 'a', F: 'b', S: 'e' }, sparkle: true },
+  { name: 'Rose', shape: 'shield', colors: { R: '6', F: '5', S: 'e' }, sparkle: true },
+  { name: 'Starlit', shape: 'star', colors: { R: '7', F: '8', S: 'e' }, sparkle: true },
+  { name: 'Aurora', shape: 'star', colors: { R: 'a', F: '9', S: 'b' }, sparkle: true, glow: '#7ff0c8' },
+  { name: 'Moonbeam', shape: 'star', colors: { R: '3', F: '4', S: '8' }, sparkle: true, glow: '#b58cff' },
+  { name: 'Dreamer', shape: 'crown', colors: { R: '5', F: '4', S: 'e' }, sparkle: true, glow: '#ff9ec4' },
+  { name: 'Lantern Keeper', shape: 'crown', colors: { R: '7', F: '8', S: '6' }, sparkle: true, glow: '#ffb86b' }
+];
+BADGES.forEach((badge) => {
+  const rows = BADGE_SHAPES[badge.shape].map((row) => row.replace(/[RFS]/g, (ch) => badge.colors[ch]));
+  badge.pixels = art(rows, 9);
+});
+
+function badgeTier(level) {
+  return Math.min(BADGES.length - 1, Math.floor(level / LEVELS_PER_BADGE));
+}
+
+function badgeFor(level) {
+  return BADGES[badgeTier(level)];
+}
+
+const badgeUrls = new Map();
+function badgeUrl(badge) {
+  if (!badgeUrls.has(badge.name)) {
+    const canvas = makeCanvas(18, 18);
+    drawThumb(canvas, badge.pixels);
+    badgeUrls.set(badge.name, canvas.toDataURL());
+  }
+  return badgeUrls.get(badge.name);
+}
+
+// The level whose clearing turns up Wren's next thing: near the next
+// multiple of 10, a little early or late, and never right away.
+function scheduleArtifact(found, afterLevel) {
+  const spread = Math.floor(Math.random() * (ARTIFACT_SPREAD * 2 + 1)) - ARTIFACT_SPREAD;
+  return Math.max(afterLevel + 3, ARTIFACT_EVERY * (found + 1) + spread);
+}
+
+// The practice friends climb too, so there's always someone to chase.
+// They speed up when they fall well behind and ease off when far ahead.
+const PRACTICE_PACE = { mira: 0.7, jo: 0.55, sam: 0.4 };
+const PRACTICE_HOURS_PER_LEVEL = 1.5;
+
+// ===============================================================
+// The market stall: things to spend dream shards on
+// ===============================================================
+const PREP_STEPS = [
+  { id: 'phone', label: 'Phone face down or in another room' },
+  { id: 'water', label: 'Water within reach' },
+  { id: 'tabs', label: 'Only the tabs you need are open' }
+];
+
+// Hats are drawn straight into your hero's pixels, so they show up
+// everywhere your hero does, friends' screens included.
+const HAT_ART = {
+  nightcap: [
+    '.........1188...',
+    '.......11555881.',
+    '.....1155555511.',
+    '....155555555551',
+    '...1eeeeeeeeee1.'
+  ],
+  flowers: [
+    '...5..8..8..5...',
+    '..959989989959..',
+    '..aaaaaaaaaaaa..'
+  ],
+  crown: [
+    '....8..88..8....',
+    '....88.88.88....',
+    '....88888888....',
+    '....86888868....',
+    '....88888888....'
+  ],
+  mooncap: [
+    '.......11.......',
+    '.....113311.....',
+    '....13338331....',
+    '...1333883331...',
+    '...1bbbbbbbbb1..'
+  ]
+};
+
+// Supplies get used up. Cosmetics (below) are kept for good.
+const SUPPLIES = [
+  {
+    id: 'tea', kind: 'item', name: 'Warm Tea', one: 'a Warm Tea', price: 6,
+    text: '+15% damage on your next focus hit. Pick it on the Get ready card.',
+    art: art([
+      '......e...e.....',
+      '.....e...e......',
+      '..11111111111...',
+      '..1dddddddd1.11.',
+      '..1d777777d1..1.',
+      '..1d777777d1..1.',
+      '..1dddddddd1.11.',
+      '...1dddddd11....',
+      '....111111......'
+    ])
+  },
+  {
+    id: 'lantern', kind: 'item', name: 'Lantern Oil', one: 'a flask of Lantern Oil', price: 5,
+    text: 'Lights up a whole dungeon floor, so you can see every shard and the boss.',
+    art: art([
+      '.......11.......',
+      '.......dd.......',
+      '......1881......',
+      '.....188881.....',
+      '....18888881....',
+      '....18888881....',
+      '....17777771....',
+      '.....111111.....'
+    ])
+  },
+  {
+    id: 'bookmark', kind: 'item', name: 'Bookmark', one: 'a Bookmark', price: 8,
+    text: 'Have to stop a focus session early? The minutes you did still land. Used when you retreat.',
+    art: art([
+      '.....1111111....',
+      '.....1555551....',
+      '.....1555551....',
+      '.....1555551....',
+      '.....1555551....',
+      '.....1555551....',
+      '.....1551551....',
+      '.....151.151....',
+      '.....11...11....'
+    ])
+  }
+];
+
+// The stall sells most cosmetics. The rest only come from a morning dream
+// chest or a weekly camp goal (`from`), so there's always something to hope for.
+const COSMETICS = [
+  { id: 'nightcap', kind: 'hat', name: 'Nightcap', price: 12, text: 'Floppy, with a pom-pom. Very sleepy.' },
+  { id: 'flowers', kind: 'hat', name: 'Flower Crown', price: 20, text: 'Picked from the meadow by the pond.' },
+  { id: 'crown', kind: 'hat', name: 'Tiny Crown', price: 30, text: 'For the ruler of getting things done.' },
+  { id: 'mooncap', kind: 'hat', name: 'Moon Cap', from: 'chest', text: "Stitched from a good night's sleep." },
+  { id: 'chick', kind: 'pet', name: 'Puff Chick', price: 15, text: 'Peeps encouragingly at every boss.' },
+  { id: 'frog', kind: 'pet', name: 'Lily Frog', price: 22, text: 'Hops along beside you. Has strong opinions about flies.' },
+  { id: 'cat', kind: 'pet', name: 'Night Cat', price: 30, text: 'Naps whenever you do. A role model.' },
+  { id: 'moth', kind: 'pet', name: 'Dream Moth', from: 'chest', text: 'Drawn to the glow of a well-kept campfire.' },
+  { id: 'tent-mint', kind: 'tent', name: 'Mint Tent', price: 8, color: '#7ff0c8', text: 'Fresh as a cool pillow.' },
+  { id: 'tent-ember', kind: 'tent', name: 'Ember Tent', price: 8, color: '#ffb86b', text: 'Warm, like the last log on the fire.' },
+  { id: 'tent-midnight', kind: 'tent', name: 'Midnight Tent', price: 10, color: '#6b5bd6', text: 'Blends right into the night.' },
+  { id: 'tent-starry', kind: 'tent', name: 'Starry Tent', from: 'chest', color: '#4a3fa0', stars: true, text: 'A little piece of the night sky.' },
+  { id: 'fire-moon', kind: 'fire', name: 'Moonfire', from: 'goal', colors: 'eb3', text: 'Cool blue flames.' },
+  { id: 'fire-rose', kind: 'fire', name: 'Rosefire', from: 'goal', colors: '854', text: 'Pink and dreamy.' },
+  { id: 'fire-aurora', kind: 'fire', name: 'Aurora Fire', from: 'goal', colors: 'e9a', text: 'Green and shimmering, like the northern lights.' },
+  { id: 'fire-star', kind: 'fire', name: 'Starfire', from: 'goal', colors: 'e87', text: 'Bright as a falling star.' }
+];
+const COSMETIC_KINDS = [['hat', 'Hats'], ['pet', 'Pets'], ['tent', 'Tents'], ['fire', 'Campfire colours']];
+const DEFAULT_FIRE = '876';   // palette indexes for the core, middle and tips of the flames
+
+// Pets are 8x8 and trot along at their owner's heels. The moth flies.
+const PETS = {
+  chick: { frames: [art(['...11...', '..1881..', '.188881.', '.181887.', '18888881', '18888881', '.111111.', '..7..7..'], 8)] },
+  frog: { frames: [art(['.11..11.', '1ee11ee1', '1e1991e1', '19999991', '19599591', '19911991', '.199991.', '1a1..1a1'], 8)] },
+  cat: { frames: [art(['.1...1..', '1f1.1f1.', '1fffff1.', '1fbfbf1.', '1ff5ff1.', '.11111.1', '1fffff11', '.11.11..'], 8)] },
+  moth: {
+    flies: true,
+    frames: [
+      art(['..e..e..', '...ee...', '555ee555', '595ee595', '555ee555', '.55ee55.', '...ee...', '........'], 8),
+      art(['..e..e..', '...ee...', '.55ee55.', '.59ee95.', '..5ee5..', '...ee...', '........', '........'], 8)
+    ]
+  }
+};
+
+// The dream chest: meeting your sleep goal leaves one by your tent.
+const CHEST_SPOT = { x: 8, y: 7 };
+const CHEST_SHARDS = 4;
+const CHEST_SHARDS_PER_FRIEND = 2;    // for each campmate who also made it
+const CHEST_FULL_CAMP_SHARDS = 4;
+const CHEST_BEDTIME_SHARDS = 2;       // a little extra for making your bedtime too
+const CHEST_ITEM_CHANCE = 0.35;       // a supply (always one when the whole camp made it)
+const CHEST_KEEPSAKE_CHANCE = 0.15;   // a cosmetic you can't buy, twice as likely with a full camp
+
+// The weekly camp goal: floors and good nights (sleep goal met) between
+// everyone, Monday to Sunday. Each camp can change the targets.
+const GOAL_DEFAULTS = { floors: 3, nights: 4 };   // per camper
+const MAX_GOAL_FLOORS = 10;
+const GOAL_SHARDS = 15;
+
+function cosmetic(id) {
+  return COSMETICS.find((item) => item.id === id) || null;
+}
+
+function fireColors() {
+  const style = cosmetic(state.look.fire);
+  return [...(style ? style.colors : DEFAULT_FIRE)].map((index) => PALETTE[parseInt(index, 16)]);
+}
+
+// the Campfire's portrait, in a campfire colour
+function fireArt(id = state.look.fire) {
+  const style = cosmetic(id);
+  const [core, middle, tips] = style ? style.colors : DEFAULT_FIRE;
+  return recolor(FIRE_ART, { 8: core, 7: middle, 6: tips });
+}
+
+// draws a supply or cosmetic into a canvas, for the stall and the flourish
+function drawCosmetic(canvas, item) {
+  if (item.kind === 'item') return drawThumb(canvas, item.art);
+  if (item.kind === 'hat') return drawThumb(canvas, withHat(state.profile.sprite, item.id));
+  if (item.kind === 'pet') return drawThumb(canvas, PETS[item.id].frames[0]);
+  if (item.kind === 'fire') return drawThumb(canvas, fireArt(item.id));
+  const g = canvas.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  const scale = Math.max(1, Math.floor(Math.min(canvas.width / 24, canvas.height / 20)));
+  const x = Math.floor((canvas.width - 24 * scale) / 2);
+  const y = Math.floor((canvas.height - 20 * scale) / 2);
+  g.drawImage(tentArt(item.color, item.stars), x, y, 24 * scale, 20 * scale);
+}
+
+function cosmeticThumb(item, size = 32) {
+  const canvas = makeCanvas(size, size);
+  canvas.className = 'thumb';
+  drawCosmetic(canvas, item);
+  return canvas;
+}
+
+function withHat(sprite, hatId) {
+  const hat = HAT_ART[hatId];
+  if (!hat) return sprite;
+  const pixels = [...sprite];
+  const firstPixel = pixels.findIndex((value) => value !== '0');
+  const top = firstPixel < 0 ? 15 : Math.floor(firstPixel / 16);
+  // the brim sits over the top two rows of the head
+  const startRow = Math.max(0, top - hat.length + 2);
+  hat.forEach((row, r) => {
+    [...row].forEach((value, col) => {
+      const y = startRow + r;
+      if (value !== '.' && y < 16) pixels[y * 16 + col] = value;
+    });
+  });
+  return pixels.join('');
+}
+
+// your hero as everyone sees it, hat included (the editor works on the bare sprite)
+function heroSprite() {
+  return withHat(state.profile.sprite, state.look.hat);
+}
+
 const PRACTICE_FRIENDS = [
-  { id: 'mira', name: 'Mira', sprite: PRESETS.sprout },
-  { id: 'sam', name: 'Sam', sprite: PRESETS.ember },
-  { id: 'jo', name: 'Jo', sprite: PRESETS.knight }
+  { id: 'mira', name: 'Mira', sprite: PRESETS.sprout, pet: 'chick' },
+  { id: 'sam', name: 'Sam', sprite: PRESETS.ember, tent: 'tent-ember' },
+  { id: 'jo', name: 'Jo', sprite: PRESETS.knight, pet: 'cat', tent: 'tent-midnight' }
 ];
 
 function monsterFor(task) {
@@ -1253,18 +1760,35 @@ const DEFAULT_STATE = {
   shards: 0,
   level: 1,          // one more than the number of floors cleared
   artifacts: [],      // ids of Wren's things you've found, in order
-  energy: 100,        // 100 = rested, 60 = tired
-  bonus: false,       // true if the whole camp slept on time
+  foundAt: {},        // artifact id -> the level it turned up on
+  nextArtifactAt: null,   // clearing this level turns up Wren's next thing
+  lastArtifactLevel: 0,
+  practiceLevels: { mira: 3, sam: 1, jo: 2 },
+  practiceUpdatedAt: 0,
+  items: { tea: 0, lantern: 0, bookmark: 0 },   // supplies waiting to be used
+  owned: [],          // cosmetics you own: hats, pets, tents and campfire colours
+  look: { hat: null, pet: null, tent: null, fire: null },   // the ones you're using
+  chest: null,        // { shards, items, keepsakes, golden } waiting by your tent
+  weekFloors: { week: null, count: 0 },   // floors cleared this week in the practice camp
+  goalsClaimed: [],   // weeks whose camp goal prize you've collected
+  sessionLength: 25,  // the last focus length you picked
+  shopHinted: false,
+  energy: 100,        // rest %, from last night's hours against your sleep goal (60 to 100)
+  bedtimeBonus: false,   // made last night's goal bedtime: +10%
+  bonus: false,       // camp bonus: everyone in the camp met their sleep goal
   fire: 0.5,          // 0 to 1, how big the campfire is
-  bedtime: '23:00',
-  tonight: null,      // set after "Lights out", cleared on "Wake up"
-  fight: null,        // { taskId, startedAt, endsAt, allies } while a focus session runs
-  history: [],        // { night, you, early, onTimeCount, campSize }, newest last
+  sleepGoal: DEFAULT_SLEEP_GOAL,   // hours
+  bedtimes: Array(7).fill('23:00'),   // goal bedtime for each night, indexed like Date.getDay()
+  tonight: null,      // { night, you, early, sleptAt, bedtime, friends? } from "Lights out" to "Wake up"
+  lastSleep: null,    // { night, hours, goal, sleptWell, onTime } from your last wake up
+  goalTargets: { ...GOAL_DEFAULTS },   // the practice camp's weekly goal, per camper
+  fight: null,        // { taskId, startedAt, endsAt, minutes, prep, tea, allies } while a focus session runs
+  history: [],        // { night, you, early, hours, goal, sleptWell, wellCount, campSize }, newest last
   lastWake: 0,
   remindedNight: null,
   sound: false,
   music: false,
-  settings: { demo: false, forceResult: 'auto', calm: false, reminders: false },
+  settings: { demo: false, forceResult: 'auto', forceHours: '8', calm: false, reminders: false },
   camp: null          // { code, playerId, secret } once you join a real camp
 };
 
@@ -1278,16 +1802,37 @@ function loadState() {
   } catch (err) {
     // storage can be unavailable, the game still works without it
   }
-  if (!saved) return fresh;
+  const merged = saved ? mergeSave(fresh, saved) : fresh;
+  if (merged.nextArtifactAt == null) {
+    merged.lastArtifactLevel = merged.level - 1;
+    merged.nextArtifactAt = scheduleArtifact(merged.artifacts.length, merged.level - 1);
+  }
+  return merged;
+}
 
+function mergeSave(fresh, saved) {
   const merged = {
     ...fresh,
     ...saved,
     profile: { ...fresh.profile, ...saved.profile },
-    settings: { ...fresh.settings, ...saved.settings }
+    settings: { ...fresh.settings, ...saved.settings },
+    items: { ...fresh.items, ...saved.items },
+    look: { ...fresh.look, ...saved.look },
+    goalTargets: { ...fresh.goalTargets, ...saved.goalTargets },
+    practiceLevels: { ...fresh.practiceLevels, ...saved.practiceLevels },
+    foundAt: { ...fresh.foundAt, ...saved.foundAt }
   };
   // older saves: tasks had no floors and the name lived on the camp
   merged.tasks = (merged.tasks || []).map((task) => ({ floor: 1, ...task }));
+  // older saves kept hats on their own
+  if (saved.hats) merged.owned = [...new Set([...merged.owned, ...saved.hats])];
+  if (saved.hat && !merged.look.hat) merged.look.hat = saved.hat;
+  delete merged.hats;
+  delete merged.hat;
+  // older saves had one bedtime for every night
+  if (!Array.isArray(saved.bedtimes) || saved.bedtimes.length !== 7) merged.bedtimes = Array(7).fill(saved.bedtime || '23:00');
+  delete merged.bedtime;
+  if (!SLEEP_GOALS.includes(merged.sleepGoal)) merged.sleepGoal = DEFAULT_SLEEP_GOAL;
   if (!merged.profile.name && saved.camp && saved.camp.name) merged.profile.name = saved.camp.name;
   if (!isValidSprite(merged.profile.sprite)) merged.profile.sprite = PRESETS.puff;
   return merged;
@@ -1305,6 +1850,11 @@ function save() {
 function escapeHtml(text) {
   const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
   return String(text).replace(/[&<>"]/g, (ch) => map[ch]);
+}
+
+// "a", "a and b", "a, b and c"
+function listJoin(parts) {
+  return parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 }
 
 function makeCanvas(width, height) {
@@ -1325,6 +1875,11 @@ function mixColors(from, to, amount) {
   const b = parseInt(to.slice(1), 16);
   const channel = (shift) => Math.round(((a >> shift) & 255) * (1 - amount) + ((b >> shift) & 255) * amount);
   return '#' + [16, 8, 0].map((shift) => channel(shift).toString(16).padStart(2, '0')).join('');
+}
+
+// "#ffb86b" -> "255, 184, 107", for rgba()
+function hexRgb(hex) {
+  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
 }
 
 function mulberry32(seed) {
@@ -1372,9 +1927,82 @@ function toMinutes(time) {
 function nightKey(date) {
   const day = new Date(date);
   if (day.getHours() < 12) day.setDate(day.getDate() - 1);
+  return dateKey(day);
+}
+
+function dateKey(day) {
   const month = String(day.getMonth() + 1).padStart(2, '0');
   const dayOfMonth = String(day.getDate()).padStart(2, '0');
   return `${day.getFullYear()}-${month}-${dayOfMonth}`;
+}
+
+// Weeks run Monday to Sunday and are named after their Monday.
+function weekKey(date = new Date()) {
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
+  return dateKey(day);
+}
+
+function weekOfNight(night) {
+  const [year, month, day] = night.split('-').map(Number);
+  return weekKey(new Date(year, month - 1, day));
+}
+
+// the night's weekday, as Date.getDay() numbers it (Sunday = 0)
+function nightDay(night) {
+  const [year, month, day] = night.split('-').map(Number);
+  return new Date(year, month - 1, day).getDay();
+}
+
+// "11:42 PM"
+function timeOf(date) {
+  return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+// ----- sleep -----
+// Rest comes from hours slept against your goal: 100% at the goal, down to
+// 60% three or more hours short. Sleeping past your goal doesn't add more.
+function restFor(hours, goal) {
+  const short = Math.max(0, goal - SLEEP_GRACE - hours);
+  const rest = 100 - (short / SHORT_NIGHT_SPAN) * (100 - MIN_REST);
+  return Math.max(MIN_REST, Math.round(rest / 5) * 5);
+}
+
+function metSleepGoal(hours, goal) {
+  return hours >= goal - SLEEP_GRACE;
+}
+
+function restWord(rest) {
+  if (rest >= 100) return 'Well rested';
+  if (rest >= 85) return 'Rested';
+  return rest >= 70 ? 'A bit tired' : 'Tired';
+}
+
+// 7.5 -> "7h 30m", 8 -> "8h"
+function formatHours(hours) {
+  const minutes = Math.max(0, Math.round(hours * 60));
+  const rest = minutes % 60;
+  return rest ? `${Math.floor(minutes / 60)}h ${String(rest).padStart(2, '0')}m` : `${minutes / 60}h`;
+}
+
+// 7.5 -> "7½", for the chart
+function shortHours(hours) {
+  const halves = Math.round(hours * 2);
+  return `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''}`;
+}
+
+function goalText(goal) {
+  return `${String(goal).replace('.5', '½')}-hour`;
+}
+
+// the goal bedtime for a night, from your weekly plan
+function bedtimeFor(night) {
+  return state.bedtimes[nightDay(night)];
+}
+
+function tonightsBedtime() {
+  if (state.tonight) return state.tonight.bedtime || bedtimeFor(state.tonight.night);
+  return bedtimeFor(nightKey(new Date()));
 }
 
 function weekdayOf(night) {
@@ -1661,7 +2289,7 @@ function generateFloor(seed) {
 // ===============================================================
 // The camp map
 // T trees, R rock, C cave mouth, . grass, , flowers, p path, ~ pond,
-// F fire, B task board, S signpost, 1-4 tents
+// F fire, B task board, S signpost, M market stall, 1-4 tents
 // ===============================================================
 const CAMP_ROWS = [
   'TTTTTTTTTRRRRRTTTTTTTT',
@@ -1672,7 +2300,7 @@ const CAMP_ROWS = [
   'TT.........p........TT',
   'TT.....1...p...2....TT',
   'TT.........p........TT',
-  'TT,........F........TT',
+  'TT,........F.....M..TT',
   'TT.........p........TT',
   'TT.....3.......4....TT',
   'TT..................TT',
@@ -1698,6 +2326,7 @@ function buildCampMap() {
       if (ch === 'F') props.push({ kind: 'fire', x, y, height: 10 });
       if (ch === 'B') props.push({ kind: 'board', x, y, height: 10 });
       if (ch === 'S') props.push({ kind: 'sign', x, y, height: 2 });
+      if (ch === 'M') props.push({ kind: 'shop', x, y, height: 10 });
       if (ch >= '1' && ch <= '4') props.push({ kind: 'tent', x, y, seat: Number(ch) - 1, height: 6 });
     });
   });
@@ -1799,9 +2428,10 @@ function newScene(type, map, themeKey) {
 
 function enterCamp({ spawn = CAMP_SPAWN } = {}) {
   scene = newScene('camp', buildCampMap(), 'camp');
-  scene.hero = makeEntity('hero', spawn.x, spawn.y, { frames: [state.profile.sprite], faceDir: [0, 1] });
+  scene.hero = makeEntity('hero', spawn.x, spawn.y, { frames: [heroSprite()], faceDir: [0, 1] });
   scene.entities.push(scene.hero);
   syncCampers();
+  syncChest();
   updateCamera(true);
   syncActivity();
   switchMusic();
@@ -1816,7 +2446,7 @@ function enterDungeon(task, { quiet = false } = {}) {
   scene.floor = task.floor;
   scene.monster = monster;
 
-  const hero = makeEntity('hero', floor.start.x, floor.start.y, { frames: [state.profile.sprite] });
+  const hero = makeEntity('hero', floor.start.x, floor.start.y, { frames: [heroSprite()] });
   scene.hero = hero;
   scene.entities.push(hero);
 
@@ -1825,7 +2455,9 @@ function enterDungeon(task, { quiet = false } = {}) {
     .filter((spot) => !isBlocked(spot.x, spot.y));
   getCampers().slice(1, 4).forEach((camper, i) => {
     const spot = free[i] || floor.start;
-    scene.entities.push(makeEntity('partner', spot.x, spot.y, { frames: [camper.sprite], name: camper.name }));
+    scene.entities.push(makeEntity('partner', spot.x, spot.y, {
+      frames: [camper.sprite], name: camper.name, level: camper.level || 1, pet: camper.pet || null
+    }));
   });
 
   scene.boss = makeEntity('boss', floor.bossSpot.x, floor.bossSpot.y, {
@@ -1948,8 +2580,7 @@ function afterDungeonStep(old) {
   const item = s.items.find((it) => it.x === hero.x && it.y === hero.y);
   if (item) {
     s.items = s.items.filter((it) => it !== item);
-    state.shards++;
-    save();
+    gainShards(1);
     playSound('pickup');
     floatText(hero.x * TILE + 8, hero.y * TILE - 8, '+1', '#7fd0ff');
     log('You picked up a dream shard.');
@@ -1970,6 +2601,11 @@ function afterDungeonStep(old) {
 function updateVisibility() {
   const s = scene;
   if (s.type !== 'dungeon') return;
+  if (s.lantern) {
+    s.visible.fill(1);
+    s.seen.fill(1);
+    return;
+  }
   s.visible.fill(0);
   const mark = (x, y) => {
     if (x < 0 || y < 0 || x >= s.W || y >= s.H) return;
@@ -2033,8 +2669,7 @@ async function attackMinion(minion) {
   await wait(240);
   burst(minion.x * TILE + 8, minion.y * TILE + 8, '#efe9ff', 10);
   s.entities = s.entities.filter((e) => e !== minion);
-  state.shards++;
-  save();
+  gainShards(1);
   log(`You shooed away the ${minion.name}. +1 dream shard`);
   renderHud();
   s.lock--;
@@ -2147,10 +2782,10 @@ function autoWalk() {
 
 // Everyone at the fire tonight, you first. onTime is true, false, or null
 // (not checked in yet).
-function getCampers() {
+function getCampers(night = displayNight()) {
   const tonight = state.tonight;
   const you = {
-    id: 'you', isYou: true, name: state.profile.name || 'You', sprite: state.profile.sprite,
+    id: 'you', isYou: true, name: state.profile.name || 'You', sprite: heroSprite(), pet: state.look.pet, tent: state.look.tent,
     onTime: tonight ? tonight.you : null, early: tonight ? tonight.early : false, online: true, activity: null
   };
 
@@ -2158,13 +2793,12 @@ function getCampers() {
   if (tonight && tonight.friends) {
     return [you, ...tonight.friends.map((friend) => {
       const practice = PRACTICE_FRIENDS.find((p) => p.name === friend.name) || PRACTICE_FRIENDS[0];
-      return { ...practice, ...friend, practice: true, online: true, activity: null };
+      return { ...practice, ...friend, level: practiceLevel(practice.id), practice: true, online: true, activity: null };
     })];
   }
 
   if (state.camp) {
     if (!campData) return [you];
-    const night = displayNight();
     const checkins = (night && campData.nights[night]) || {};
     const friends = campData.players
       .filter((player) => player.id !== state.camp.playerId)
@@ -2175,41 +2809,51 @@ function getCampers() {
           name: player.name,
           sprite: isValidSprite(player.sprite) ? player.sprite : PRESETS[PRESET_ORDER[(i + 1) % PRESET_ORDER.length]],
           level: player.level || 1,
+          pet: player.pet || null,
+          tent: player.tent || null,
           online: player.online,
           activity: player.activity,
           onTime: checkin ? checkin.onTime : null,
-          early: checkin ? checkin.early : false
+          early: checkin ? checkin.early : false,
+          awake: Boolean(checkin && checkin.wokeAt),
+          hours: checkin && checkin.hours != null ? checkin.hours : null,
+          sleptWell: checkin ? Boolean(checkin.sleptWell) : null
         };
       });
     return [you, ...friends];
   }
 
-  return [you, ...PRACTICE_FRIENDS.map((friend) => ({ ...friend, onTime: null, early: false, online: true, practice: true, activity: null }))];
+  return [you, ...PRACTICE_FRIENDS.map((friend) => ({
+    ...friend, level: practiceLevel(friend.id), onTime: null, early: false, online: true, practice: true, activity: null
+  }))];
 }
 
 // Which night's check-ins to show: tonight's after lights out, otherwise the
-// current evening (so you can see friends who already went to bed).
+// current evening (so you can see friends who already went to bed), and
+// last night until noon (so you can see who's sleeping in).
 function displayNight() {
   if (state.tonight) return state.tonight.night;
   const hour = new Date().getHours();
-  return hour >= 17 || hour < 6 ? nightKey(new Date()) : null;
+  return hour >= 17 || hour < 12 ? nightKey(new Date()) : null;
 }
 
 function inRealCamp() {
   return Boolean(state.camp && campData);
 }
 
+// Anyone who's checked in sleeps in their tent until they wake up. Friends
+// still up while you're in bed sit by their tent with a glowing phone.
 function poseFor(camper) {
-  if (camper.onTime === true) return 'tent';
-  if (camper.onTime === false) return 'phone';
-  return 'idle';
+  if (camper.awake) return 'idle';
+  if (camper.onTime != null) return 'tent';
+  return state.tonight && !camper.isYou ? 'phone' : 'idle';
 }
 
 function syncCampers() {
   if (!scene || scene.type !== 'camp' || scene.cutscene) return;
   const campers = getCampers();
   const hero = scene.hero;
-  hero.frames = [state.profile.sprite];
+  hero.frames = [heroSprite()];
   hero.name = campers[0].name;
 
   if (state.tonight) {
@@ -2237,6 +2881,7 @@ function syncCampers() {
     entity.frames = [camper.sprite];
     entity.name = camper.name;
     entity.camper = camper;
+    entity.pet = camper.pet || null;
     entity.pose = poseFor(camper);
     entity.hidden = entity.pose === 'tent';
     entity.alpha = camper.online ? 1 : 0.6;
@@ -2264,14 +2909,17 @@ function wanderCampers(now) {
 
 function describeCamper(camper) {
   const activity = camper.activity;
-  if (camper.onTime === true) return camper.early ? 'turned in early' : 'in bed on time';
-  if (camper.onTime === false) return 'still up past bedtime';
-  if (state.tonight) return 'not checked in yet';
+  if (camper.onTime != null && !camper.awake) {
+    if (camper.early) return 'turned in early';
+    return camper.onTime ? 'in bed on time' : 'in bed, a bit past bedtime';
+  }
+  if (state.tonight) return 'still up';
   if (activity && activity.type === 'focus') {
     const minutes = Math.max(1, Math.ceil((activity.endsAt - Date.now()) / 60000));
     return `focusing, ${minutes} min left`;
   }
   if (activity && activity.type === 'explore') return `exploring ${activity.label || 'a dungeon'}`;
+  if (camper.awake && camper.hours != null) return `slept ${formatHours(camper.hours)}${camper.sleptWell ? ', well rested' : ''}`;
   if (activity && activity.type === 'sleep') return 'asleep';
   if (camper.practice) return 'practice friend';
   return camper.online ? 'at camp' : 'away';
@@ -2309,13 +2957,21 @@ async function talkTo(entity) {
 async function useProp(prop) {
   if (prop.kind === 'board') return openPanel('tasks');
   if (prop.kind === 'sign') return openPanel('party');
+  if (prop.kind === 'shop') return openPanel('shop');
+  if (prop.kind === 'chest') return openChest(prop);
   if (prop.kind === 'fire') {
     const size = state.fire >= 0.99 ? 'roaring' : state.fire >= 0.6 ? 'burning steadily' : state.fire >= 0.3 ? 'flickering' : 'down to embers';
-    const choice = await say([
+    const lines = [
       `The campfire is ${size}.`,
       'It grows when more of the camp sleeps on time, and everyone on time means +20% damage tomorrow.'
-    ], { speaker: 'Campfire', portrait: 'fire', choices: ['See last 7 nights', 'Warm my hands'] });
+    ];
+    const goal = campGoal();
+    if (goal && !goal.claimed) {
+      lines.push(`This week's camp goal: ${goal.floors} of ${goal.floorTarget} floors and ${goal.nights} of ${goal.nightTarget} good nights. The prize: ${goalPrize(goal)}.`);
+    }
+    const choice = await say(lines, { speaker: 'Campfire', portrait: 'fire', choices: ['Last 7 nights', 'Camp goal', 'Warm my hands'] });
     if (choice === 0) openPanel('night');
+    if (choice === 1) openPanel('party');
     return;
   }
   if (prop.kind === 'tent') {
@@ -2331,6 +2987,13 @@ async function caveMenu() {
   if (state.tonight) {
     say(["It's the middle of the night. Even the monsters are asleep."], { speaker: 'Cave', portrait: null });
     return;
+  }
+  if (pastBedtime()) {
+    const late = await say(['The cave lets out an enormous yawn. "Isn\'t it past your bedtime?"'], {
+      speaker: 'Cave', choices: ['Head to bed', 'Explore anyway']
+    });
+    if (late === 0) return lightsOut();
+    if (late !== 1) return;
   }
   if (!state.tasks.length) {
     const choice = await say(['The cave is quiet. Pin a task on the board and a monster will move in.'], {
@@ -2353,43 +3016,115 @@ async function caveMenu() {
 let focusTimer = null;
 
 function restMultiplier() {
-  return state.energy >= 100 ? 1 : 0.6;
+  return state.energy / 100;
 }
 
 function partyBonus(allyCount) {
   return Math.min(MAX_PARTY_BONUS, allyCount * PARTY_BONUS_EACH);
 }
 
-function computeDamage(allyCount) {
+// One point of damage per minute focused, so a 10-minute sprint still counts.
+// Boosts (party, prep, tea) add together, then rest and the camp bonus multiply.
+function computeDamage({ minutes = FOCUS_MINUTES, prep = 0, tea = false, allies = [] } = {}) {
   const campBonus = state.bonus ? 1.2 : 1;
-  return Math.round(FOCUS_MINUTES * restMultiplier() * campBonus * (1 + partyBonus(allyCount)));
+  const bedtime = state.bedtimeBonus ? BEDTIME_BONUS : 0;
+  const boosts = 1 + partyBonus(allies.length) + prep * PREP_BONUS_EACH + (tea ? TEA_BONUS : 0) + bedtime;
+  return Math.round(minutes * restMultiplier() * campBonus * boosts);
 }
 
-function damageNotes(allyCount) {
+function damageNotes({ prep = 0, tea = false, allies = [] } = {}) {
   const notes = [];
-  if (state.energy < 100) notes.push('tired: 60%');
+  if (state.energy < 100) notes.push(`rest ${state.energy}%`);
   if (state.bonus) notes.push('camp bonus +20%');
-  const party = partyBonus(allyCount);
+  if (state.bedtimeBonus) notes.push('bedtime +10%');
+  const party = partyBonus(allies.length);
   if (party) notes.push(`party +${Math.round(party * 100)}%`);
+  if (prep) notes.push(`prep +${Math.round(prep * PREP_BONUS_EACH * 100)}%`);
+  if (tea) notes.push('tea +15%');
   return notes.length ? ` (${notes.join(', ')})` : ' (well rested)';
 }
 
+// Bumping the boss opens the Get ready card: pick a length, tick the prep
+// habits, maybe drink a tea, and see the hit before you commit.
+const prep = { minutes: 25, steps: new Set(), tea: false };
+
 async function promptFight() {
-  const s = scene;
-  const task = s.task;
-  const length = state.settings.demo ? `${DEMO_SECONDS}-second demo` : `${FOCUS_MINUTES}-minute`;
-  const choice = await say([
-    `The ${s.boss.name} guards "${task.name}". It has ${Math.round(task.hp)} of ${task.max} HP.`,
-    `Start a ${length} focus session? Put your phone face down, the dungeon will wait.`
-  ], { speaker: s.boss.name, portrait: s.boss.frames[0], choices: ['Focus!', 'Not yet'] });
-  if (choice === 0) startFight();
+  prep.minutes = SESSION_LENGTHS.includes(state.sessionLength) ? state.sessionLength : FOCUS_MINUTES;
+  // a gentle word when a session would eat into tonight's sleep
+  if (pastBedtime()) {
+    const choice = await say([
+      `It's ${timeOf(new Date())}, past your ${formatTime(tonightsBedtime())} bedtime.`,
+      "A session now eats into tonight's sleep, and sleep is what makes your hits strong tomorrow."
+    ], { speaker: 'Your eyelids', portrait: heroSprite(), choices: ['Go to bed', 'One short sprint'] });
+    if (choice === 0) return lightsOut();
+    if (choice !== 1) return;
+    prep.minutes = SESSION_LENGTHS[0];
+  }
+  prep.steps = new Set();
+  prep.tea = false;
+  openPanel('prep');
 }
 
-function startFight() {
+function renderPrep() {
+  const s = scene;
+  if (!s || !s.boss) return;
+  const task = s.task;
+  $('#prep-boss').textContent = `The ${s.boss.name} guards "${task.name}" with ${Math.round(task.hp)} of ${task.max} HP.`;
+
+  $('#prep-lengths').innerHTML = SESSION_LENGTHS.map((minutes) =>
+    `<button class="small" data-minutes="${minutes}" aria-pressed="${minutes === prep.minutes}">${minutes} min</button>`
+  ).join('');
+
+  $('#prep-steps').innerHTML = '';
+  PREP_STEPS.forEach((step) => {
+    const label = document.createElement('label');
+    label.className = 'check';
+    label.innerHTML = `<input type="checkbox" data-step="${step.id}"${prep.steps.has(step.id) ? ' checked' : ''}> <span></span>`;
+    label.querySelector('span').textContent = step.label;
+    $('#prep-steps').append(label);
+  });
+
+  const teas = state.items.tea;
+  $('#prep-tea-row').classList.toggle('hidden', teas < 1);
+  $('#prep-tea').checked = prep.tea;
+  $('#prep-tea-count').textContent = `${teas} left`;
+
+  const plan = { minutes: prep.minutes, prep: prep.steps.size, tea: prep.tea, allies: [] };
+  const damage = computeDamage(plan);
+  const finishes = damage >= task.hp ? ' That will defeat it!' : ' It will flee to the next floor.';
+  $('#prep-hit').textContent = `Hit: ${damage} damage${damageNotes(plan)}.${finishes}`;
+  $('#prep-start').textContent = state.settings.demo ? `Focus! (${DEMO_SECONDS}-second demo)` : `Focus for ${prep.minutes} min`;
+}
+
+$('#prep-lengths').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-minutes]');
+  if (!button) return;
+  prep.minutes = Number(button.dataset.minutes);
+  renderPrep();
+});
+$('#prep-steps').addEventListener('change', (event) => {
+  const id = event.target.dataset.step;
+  if (!id) return;
+  if (event.target.checked) prep.steps.add(id);
+  else prep.steps.delete(id);
+  renderPrep();
+});
+$('#prep-tea').addEventListener('change', (event) => {
+  prep.tea = event.target.checked;
+  renderPrep();
+});
+$('#prep-start').addEventListener('click', () => {
+  closePanels();
+  state.sessionLength = prep.minutes;
+  startFight({ minutes: prep.minutes, prep: prep.steps.size, tea: prep.tea && state.items.tea > 0 });
+});
+
+function startFight({ minutes = FOCUS_MINUTES, prep: prepCount = 0, tea = false } = {}) {
   const task = scene.task;
-  const seconds = state.settings.demo ? DEMO_SECONDS : FOCUS_MINUTES * 60;
+  const seconds = state.settings.demo ? DEMO_SECONDS : minutes * 60;
   const now = Date.now();
-  state.fight = { taskId: task.id, startedAt: now, endsAt: now + seconds * 1000, allies: [] };
+  if (tea) state.items.tea--;
+  state.fight = { taskId: task.id, startedAt: now, endsAt: now + seconds * 1000, minutes, prep: prepCount, tea, allies: [] };
 
   // practice friends sometimes join in, real friends join by focusing at the same time
   if (!inRealCamp()) {
@@ -2444,10 +3179,14 @@ function focusTick() {
   }
 
   const chips = [];
-  chips.push(state.energy >= 100 ? ['good', 'Rested'] : ['warn', 'Tired 60%']);
+  chips.push(state.energy >= 100 ? ['good', 'Well rested'] : [state.energy >= 85 ? '' : 'warn', `Rest ${state.energy}%`]);
+  if (state.bedtimeBonus) chips.push(['good', 'Bedtime +10%']);
   if (state.bonus) chips.push(['good', 'Camp +20%']);
   if (fight.allies.length) chips.push(['good', `Party +${Math.round(partyBonus(fight.allies.length) * 100)}%: ${fight.allies.join(', ')}`]);
-  chips.push(['', `Hit: ${computeDamage(fight.allies.length)}`]);
+  if (fight.prep) chips.push(['good', `Prep +${Math.round(fight.prep * PREP_BONUS_EACH * 100)}%`]);
+  if (fight.tea) chips.push(['good', 'Tea +15%']);
+  if (state.items.bookmark > 0) chips.push(['', 'Bookmark ready']);
+  chips.push(['', `Hit: ${computeDamage(fight)}`]);
   $('#focus-chips').innerHTML = chips.map(([kind, text]) => `<span class="chip ${kind}">${escapeHtml(text)}</span>`).join('');
 
   if (secondsLeft <= 0) finishFight();
@@ -2462,7 +3201,18 @@ function stopFocusUi() {
 }
 
 function retreat() {
-  if (!state.fight) return;
+  const fight = state.fight;
+  if (!fight) return;
+  if (fight.tea) {
+    state.items.tea++;   // a retreat never wastes your tea
+    fight.tea = false;
+  }
+  const kept = bookmarkHit(fight);
+  if (kept > 0 && state.items.bookmark > 0) {
+    state.items.bookmark--;
+    finishFight({ partial: kept });
+    return;
+  }
   state.fight = null;
   save();
   stopFocusUi();
@@ -2470,6 +3220,12 @@ function retreat() {
   log('You retreated. No damage dealt, and that is okay.');
   syncActivity();
   renderAll();
+}
+
+// with a Bookmark, stopping early still lands the minutes you did
+function bookmarkHit(fight) {
+  const done = clamp((Date.now() - fight.startedAt) / (fight.endsAt - fight.startedAt), 0, 1);
+  return Math.floor(computeDamage({ ...fight, tea: false }) * done);
 }
 
 // After a reload the hero starts at the floor's entrance, so walk them back
@@ -2489,7 +3245,9 @@ function placeHeroNearBoss() {
   }
 }
 
-async function finishFight() {
+// partial: a Bookmark hit from stopping early. It never clears the floor
+// unless it finishes the boss off.
+async function finishFight({ partial = null } = {}) {
   const fight = state.fight;
   if (!fight) return;
   stopFocusUi();
@@ -2507,31 +3265,39 @@ async function finishFight() {
   if (Math.abs(boss.x - s.hero.x) + Math.abs(boss.y - s.hero.y) !== 1) placeHeroNearBoss();
   syncActivity();
 
-  const damage = computeDamage(fight.allies.length);
+  const damage = partial ?? computeDamage(fight);
+  const lethal = damage >= task.hp;
   s.lock++;
-  await attackAnimation(damage);
-  task.hp -= damage;
-  const hitLine = `Hit for ${damage}${damageNotes(fight.allies.length)}!`;
+  task.hp -= damage;     // before the animation, so the HP bar drains during the hit
+  await attackAnimation(damage, lethal);
+  const hitLine = `Hit for ${damage}${damageNotes(fight)}!`;
 
   if (task.hp <= 0) {
-    burst(boss.x * TILE + 8, boss.y * TILE - 4, '#efe9ff', 18, 60);
-    burst(boss.x * TILE + 8, boss.y * TILE - 4, '#fff3a0', 10, 40);
-    s.entities = s.entities.filter((e) => e !== boss);
-    s.boss = null;
     state.slain++;
-    state.shards += 5;
     state.tasks = state.tasks.filter((t) => t.id !== task.id);
     const found = clearFloor();
-    playSound('defeat');
     postSlain(boss.name);
+    await defeatBoss(boss);
+    gainShards(5);
     s.lock--;
     renderAll();
-    await say([hitLine, `The ${boss.name} is defeated! "${task.name}" is done.`], { speaker: state.profile.name, portrait: state.profile.sprite });
-    await revealFind(found);
-    await say(['You found 5 dream shards in its lair. Nice work. Take a break, you earned it.'], {
-      speaker: state.profile.name, portrait: state.profile.sprite, choices: ['Back to camp']
-    });
+    await celebrate(found);
+    await say([
+      hitLine,
+      `The ${boss.name} is defeated! "${task.name}" is done.`,
+      `You picked up ${5 + found.shards} dream shards in all. Take a break, you earned it.`
+    ], { speaker: state.profile.name, portrait: heroSprite(), choices: ['Back to camp'] });
     enterCamp({ spawn: CAVE_SPAWN });
+    return;
+  }
+
+  if (partial != null) {
+    s.lock--;
+    renderAll();
+    await say([
+      `${hitLine} Your Bookmark kept your place.`,
+      `The ${boss.name} has ${Math.round(task.hp)} HP left and is staying put. Come back for the rest whenever you're ready.`
+    ], { speaker: state.profile.name, portrait: heroSprite() });
     return;
   }
 
@@ -2548,36 +3314,177 @@ async function finishFight() {
   s.lock--;
   drawMinimap();
   renderAll();
-  await say([hitLine, `The ${boss.name} has ${Math.round(task.hp)} HP left and fled deeper! Stairs appeared.`], {
-    speaker: state.profile.name, portrait: state.profile.sprite
-  });
-  await revealFind(found);
-  await say(['Stretch, grab some water, then head down when you are ready.'], { speaker: state.profile.name, portrait: state.profile.sprite });
+  await celebrate(found);
+  await say([
+    hitLine,
+    `The ${boss.name} has ${Math.round(task.hp)} HP left and fled deeper! Stairs appeared.`,
+    'Stretch, grab some water, then head down when you are ready.'
+  ], { speaker: state.profile.name, portrait: heroSprite() });
 }
 
-// Clearing a floor finishes the current level and turns up the next artifact
-// (until the story is complete). Returns what was found, for revealFind.
+// Clearing a floor finishes the current level: shards, maybe a new badge,
+// maybe one of Wren's things, and maybe pulling ahead of a campmate.
+// Returns what happened, for celebrate().
 function clearFloor() {
   const cleared = state.level;
+  const before = new Map(rivals().map((rival) => [rival.id, rival.level]));
   state.level++;
-  const artifact = ARTIFACTS[state.artifacts.length] || null;
-  if (artifact) state.artifacts.push(artifact.id);
-  save();
-  pushProfile();
-  postLevel(cleared, artifact);
-  return { cleared, artifact };
+  countPracticeFloor();
+  const newBadge = badgeTier(state.level) > badgeTier(cleared) ? badgeFor(state.level) : null;
+  advancePracticeFriends();
+  const passed = rivals()
+    .filter((rival) => before.get(rival.id) >= cleared && rival.level < state.level)
+    .map((rival) => rival.name);
+
+  let artifact = null;
+  if (artifactDue(cleared)) {
+    artifact = ARTIFACTS[state.artifacts.length];
+    state.artifacts.push(artifact.id);
+    state.foundAt[artifact.id] = cleared;
+    state.lastArtifactLevel = cleared;
+    state.nextArtifactAt = scheduleArtifact(state.artifacts.length, cleared);
+  }
+
+  const shards = SHARDS_PER_LEVEL + (newBadge ? SHARDS_PER_BADGE : 0);
+  gainShards(shards);
+  postLevel(cleared, artifact, newBadge);
+  return { cleared, level: state.level, artifact, newBadge, shards, passed };
 }
 
-async function revealFind({ cleared, artifact }) {
-  playSound('artifact');
-  if (scene) burst(scene.hero.rx * TILE + 8, scene.hero.ry * TILE - 4, '#fff3a0', 14, 50);
-  if (!artifact) {
-    await say([`Level ${cleared} cleared! You're on level ${state.level} now. Wren's things are all home, but the shards still sparkle down here.`]);
+function artifactDue(cleared) {
+  if (state.artifacts.length >= ARTIFACTS.length) return false;
+  if (state.settings.demo && cleared - state.lastArtifactLevel >= DEMO_ARTIFACT_EVERY) return true;
+  return cleared >= state.nextArtifactAt;
+}
+
+// everyone else at the fire, with their levels
+function rivals() {
+  return getCampers().slice(1).map((camper) => ({ id: camper.id, name: camper.name, level: camper.level || 1 }));
+}
+
+function practiceLevel(id) {
+  return state.practiceLevels[id] || 1;
+}
+
+function advancePracticeFriends() {
+  for (const friend of PRACTICE_FRIENDS) {
+    const gap = practiceLevel(friend.id) - state.level;
+    const chance = gap < -4 ? 0.9 : gap > 3 ? 0.15 : PRACTICE_PACE[friend.id];
+    if (Math.random() < chance) {
+      state.practiceLevels[friend.id] = practiceLevel(friend.id) + 1;
+      countPracticeFloor();
+    }
+  }
+}
+
+// they keep climbing a little while you're away
+function catchUpPracticeFriends() {
+  const now = Date.now();
+  if (!state.practiceUpdatedAt) {
+    state.practiceUpdatedAt = now;
+    save();
     return;
   }
+  const steps = Math.min(4, Math.floor((now - state.practiceUpdatedAt) / (PRACTICE_HOURS_PER_LEVEL * 3600000)));
+  if (steps < 1) return;
+  state.practiceUpdatedAt = now;
+
+  const passedYou = [];
+  for (const friend of PRACTICE_FRIENDS) {
+    const before = practiceLevel(friend.id);
+    let level = before;
+    for (let i = 0; i < steps; i++) {
+      if (level < state.level + 3 && Math.random() < PRACTICE_PACE[friend.id]) level++;
+    }
+    state.practiceLevels[friend.id] = level;
+    countPracticeFloor(level - before);
+    if (before <= state.level && level > state.level) passedYou.push(friend.name);
+  }
+  save();
+  if (!state.camp) passedYou.forEach((name) => toast(`${name} climbed while you were away and passed you! Rematch?`, 'cheer'));
+}
+
+// Everyone at camp, highest level first. Ties share a rank.
+function campRanks() {
+  const people = getCampers().map((camper) => ({
+    id: camper.id,
+    name: camper.isYou ? 'You' : camper.name,
+    isYou: Boolean(camper.isYou),
+    level: camper.isYou ? state.level : camper.level || 1
+  }));
+  people.sort((a, b) => b.level - a.level || Number(b.isYou) - Number(a.isYou));
+  people.forEach((person) => { person.rank = 1 + people.filter((other) => other.level > person.level).length; });
+  return people;
+}
+
+// The big finish: the boss trembles and flickers, pops in a flash, and its
+// shards fly into your pockets.
+async function defeatBoss(boss) {
+  const s = scene;
+  const x = boss.rx * TILE + 8;
+  const y = boss.ry * TILE - 8;
+  const start = performance.now();
+  boss.trembleUntil = start + 900;
+  boss.flashUntil = start + 900;
+  boss.flicker = true;
+  s.shakeUntil = start + 900;
+  s.shakePower = 1;
+  playSound('rumble');
+  await wait(900);
+
+  s.flashScreenUntil = performance.now() + 240;
+  s.shakeUntil = performance.now() + 450;
+  s.shakePower = 3;
+  playSound('explode');
+  burst(x, y, '#ffffff', 26, 95);
+  burst(x, y, '#fff3a0', 18, 70);
+  burst(x, y, '#ff9ec4', 14, 45);
+  s.entities = s.entities.filter((e) => e !== boss);
+  s.boss = null;
+  await wait(300);
+  s.shakePower = 2;
+
+  shardShower(x, y, 8);
+  await wait(900);
+  playSound('victory');
+  flourish('VICTORY!', `${boss.name} defeated`);
+  await wait(1700);
+}
+
+// Every level gets its moment; a new badge gets a bigger one.
+async function celebrate(found) {
+  const s = scene;
+  s.lock++;
+  const x = s.hero.rx * TILE + 8;
+  const y = s.hero.ry * TILE - 2;
+  playSound('levelup');
+  burst(x, y, '#fff3a0', 16, 55);
+  burst(x, y - 4, '#7ff0c8', 10, 35);
+  flourish(`LEVEL ${found.level}`, `+${found.shards} dream shards`);
+  log(`Level ${found.level}! +${found.shards} dream shards.`);
+  await wait(1700);
+
+  if (found.newBadge) {
+    playSound('badge');
+    burst(x, y, '#ffffff', 22, 75);
+    flourish('NEW BADGE!', `${found.newBadge.name} · level ${found.level}`, found.newBadge);
+    await wait(2100);
+  }
+  found.passed.forEach((name) => toast(`You pulled ahead of ${name}!`, 'cheer'));
+  s.lock--;
+
+  if (found.artifact) {
+    await revealArtifact(found.artifact);
+  } else if (state.artifacts.length < ARTIFACTS.length && !state.settings.demo && state.nextArtifactAt - state.level <= 1) {
+    log("Something of Wren's glimmers nearby...");
+  }
+}
+
+async function revealArtifact(artifact) {
+  playSound('artifact');
   const number = ARTIFACTS.indexOf(artifact) + 1;
   await say([
-    `Level ${cleared} cleared! Something glints where the boss stood: the ${artifact.name} (${number} of ${ARTIFACTS.length}).`,
+    `Something glints in the dust: the ${artifact.name} (${number} of ${ARTIFACTS.length}).`,
     ...artifact.text
   ], { speaker: artifact.name, portrait: artifact.art });
   if (number === ARTIFACTS.length) {
@@ -2587,7 +3494,7 @@ async function revealFind({ cleared, artifact }) {
   }
 }
 
-async function attackAnimation(damage) {
+async function attackAnimation(damage, lethal = false) {
   const s = scene;
   const hero = s.hero;
   const boss = s.boss;
@@ -2604,7 +3511,8 @@ async function attackAnimation(damage) {
   boss.flashUntil = now() + 450;
   s.shakeUntil = now() + 280;
   playSound('hit');
-  floatText(boss.x * TILE + 8, boss.y * TILE - 22, `-${damage}`, '#ff9ec4', 1400);
+  floatText(boss.x * TILE + 8, boss.y * TILE - 38, lethal ? `-${damage}!` : `-${damage}`, lethal ? '#fff3a0' : '#ff9ec4', 1400);
+  if (lethal) s.shakePower = 3;
   burst(boss.x * TILE + 8, boss.y * TILE, '#fff3a0', 8, 50);
   await wait(900);
 }
@@ -2636,10 +3544,29 @@ async function leaveDungeon() {
 // Wrapped into -12h..+12h so bedtimes around midnight work.
 function minutesPastBedtime() {
   const now = new Date();
-  let offset = now.getHours() * 60 + now.getMinutes() - toMinutes(state.bedtime);
+  let offset = now.getHours() * 60 + now.getMinutes() - toMinutes(tonightsBedtime());
   if (offset >= 720) offset -= 1440;
   if (offset < -720) offset += 1440;
   return offset;
+}
+
+// you've already slept (and woken up) this night
+function sleptTonight() {
+  return Boolean(state.lastSleep && state.lastSleep.night === nightKey(new Date()));
+}
+
+// still up after tonight's goal bedtime, and it isn't morning yet
+function pastBedtime() {
+  if (state.tonight || sleptTonight()) return false;
+  const offset = minutesPastBedtime();
+  return offset > 0 && offset < 6 * 60;
+}
+
+// from half an hour before bedtime, the dock offers Lights out
+function bedtimeNear() {
+  if (state.tonight || state.fight || sleptTonight()) return false;
+  const offset = minutesPastBedtime();
+  return offset >= -30 && offset < 6 * 60;
 }
 
 function forcedResult() {
@@ -2661,7 +3588,7 @@ function judgeLocally() {
 async function lightsOut() {
   if (state.tonight || state.fight) return;
   const verdict = judgeLocally();
-  state.tonight = { night: verdict.night, you: verdict.onTime, early: verdict.early };
+  state.tonight = { night: verdict.night, you: verdict.onTime, early: verdict.early, sleptAt: Date.now(), bedtime: tonightsBedtime() };
 
   if (state.camp && serverOnline) {
     // the server stamps the time itself, so the verdict comes from there
@@ -2669,7 +3596,7 @@ async function lightsOut() {
       const forced = forcedResult();
       const data = await api(`/camps/${state.camp.code}/checkins`, {
         ...auth(),
-        bedtime: state.bedtime,
+        bedtime: state.tonight.bedtime,
         tzOffset: new Date().getTimezoneOffset(),
         forced: forced === 'auto' ? null : forced
       });
@@ -2695,7 +3622,7 @@ async function lightsOut() {
   const tent = tentFor(0);
   burst(tent.x * TILE + 8, tent.y * TILE, '#b58cff', 8, 30);
 
-  if (!state.tonight.you) log('A bit past bedtime, but you made it to camp. Tomorrow is a fresh start.');
+  if (!state.tonight.you) log('A bit past your bedtime, but you made it. The hours you sleep count most.');
   else if (state.tonight.early) log('You turned in early. Sweet dreams!');
   else log('Lights out, right on time. Sweet dreams!');
   renderAll();
@@ -2707,9 +3634,10 @@ async function sendLateCheckin() {
   try {
     const data = await api(`/camps/${state.camp.code}/checkins`, {
       ...auth(),
-      bedtime: state.bedtime,
+      bedtime: state.tonight.bedtime || tonightsBedtime(),
       tzOffset: new Date().getTimezoneOffset(),
-      forced: state.tonight.you ? 'on-time' : 'late'
+      forced: state.tonight.you ? 'on-time' : 'late',
+      sleptAt: state.tonight.sleptAt   // so the hours slept still add up
     });
     state.tonight.night = data.checkin.night;
     delete state.tonight.unsynced;
@@ -2717,43 +3645,108 @@ async function sendLateCheckin() {
   } catch (err) {}
 }
 
+// Tells the camp you're up. The server counts the hours from its own clock.
+async function sendWake(forcedHours) {
+  if (!serverOnline) return null;
+  try {
+    const data = await api(`/camps/${state.camp.code}/wake`, { ...auth(), night: state.tonight.night, forcedHours });
+    return data.wake;
+  } catch (err) {
+    return null;
+  }
+}
+
+// practice friends sleep a little unevenly, like real ones
+function simulateFriendNight(friend) {
+  const hours = Math.round((friend.onTime ? 7 + Math.random() * 2.5 : 5.5 + Math.random() * 3) * 4) / 4;
+  return { ...friend, hours, sleptWell: metSleepGoal(hours, DEFAULT_SLEEP_GOAL), awake: true };
+}
+
+// how someone's night went: 'well' (met their sleep goal), 'short',
+// 'asleep' (still in bed) or 'missing' (never checked in)
+function sleepStatus(camper) {
+  if (camper.onTime == null) return 'missing';
+  if (!camper.awake) return 'asleep';
+  return camper.sleptWell ? 'well' : 'short';
+}
+
+function nightOutcome(campers) {
+  const statuses = campers.map(sleepStatus);
+  const size = campers.length;
+  const well = statuses.filter((status) => status === 'well').length;
+  const asleep = statuses.filter((status) => status === 'asleep').length;
+  return {
+    size, well, asleep,
+    fullCamp: size > 1 && well === size,
+    pending: size > 1 && asleep > 0 && well + asleep === size,
+    fire: (well + asleep) / size   // friends still sleeping keep the fire going
+  };
+}
+
 async function wakeUp() {
   if (!state.tonight || (scene && scene.cutscene)) return;
   const tonight = state.tonight;
+  const forcedHours = state.settings.demo && state.settings.forceHours !== 'auto' ? Number(state.settings.forceHours) : null;
+  let hours = forcedHours ?? (tonight.sleptAt ? (Date.now() - tonight.sleptAt) / 3600000 : state.sleepGoal);
+  if (forcedHours == null && hours < 1) {
+    const minutes = Math.max(1, Math.round(hours * 60));
+    if (!confirm(`You've only been in bed for ${minutes} minute${minutes === 1 ? '' : 's'}. Wake up anyway? It counts as a very short night.`)) return;
+  }
 
   if (state.camp && !tonight.friends) {
     if (tonight.unsynced && serverOnline) await sendLateCheckin();
+    const woke = await sendWake(forcedHours);
+    if (woke) hours = woke.hours;
     await refreshCamp();
   }
+  if (tonight.friends) tonight.friends = tonight.friends.map(simulateFriendNight);
 
-  // friends who never checked in count as not on time
+  const goal = state.sleepGoal;
+  const rest = restFor(hours, goal);
+  const well = metSleepGoal(hours, goal);
   const campers = getCampers();
-  const onTimeCount = campers.filter((camper) => camper.onTime === true).length;
-  const campSize = campers.length;
-  const fullCamp = campSize > 1 && onTimeCount === campSize;
+  campers[0] = { ...campers[0], awake: true, hours, sleptWell: well };
+  const outcome = nightOutcome(campers);
   const fireBefore = state.fire;
 
-  state.energy = tonight.you ? 100 : 60;
-  state.bonus = fullCamp;
-  state.fire = onTimeCount / campSize;
+  state.energy = rest;
+  state.bedtimeBonus = tonight.you;
+  state.bonus = outcome.fullCamp;
+  state.fire = outcome.fire;
+  state.lastSleep = { night: tonight.night, hours, goal, sleptWell: well, onTime: tonight.you };
 
   const lines = [];
-  if (!tonight.you) lines.push('Good morning! You stayed up late and woke up groggy. Your hits do 60% today.');
-  else if (tonight.early) lines.push('Good morning! You turned in early and woke up ready.');
-  else lines.push('Good morning! You hit your bedtime and woke up ready.');
+  if (well) lines.push(`Good morning! You slept ${formatHours(hours)} and met your ${goalText(goal)} goal. Well rested: full damage today!`);
+  else lines.push(`Good morning! You slept ${formatHours(hours)}, short of your ${goalText(goal)} goal. ${restWord(rest)}: your hits do ${rest}% today.`);
+  const bedtime = formatTime(tonight.bedtime || bedtimeFor(tonight.night));
+  if (tonight.you) lines.push(`${tonight.early ? 'You turned in early' : `You made your ${bedtime} bedtime`} too, so that's +10% on top.`);
+  else lines.push(`You were past your ${bedtime} bedtime, so no bedtime bonus. The hours count most, though.`);
 
   campers.slice(1).forEach((friend) => {
-    if (friend.onTime === true) lines.push(`${friend.name} kept the fire going.`);
-    else if (friend.onTime === false) lines.push(`${friend.name} fell asleep on watch.`);
-    else lines.push(`${friend.name} never made it to camp. The fire missed them.`);
+    const status = sleepStatus(friend);
+    if (status === 'well') lines.push(`${friend.name} slept ${formatHours(friend.hours)}. Well rested!`);
+    else if (status === 'short') lines.push(`${friend.name} only got ${formatHours(friend.hours)}. Their eyes are doing a little wobble.`);
+    else if (status === 'asleep') lines.push(`${friend.name} is still asleep, keeping the fire warm.`);
+    else lines.push(`${friend.name} never made it to bed. The fire missed them.`);
   });
 
-  if (fullCamp) lines.push('Full camp! The fire roared and everyone gets +20% damage today.');
-  else if (campSize === 1) lines.push('Invite friends at the signpost to earn the camp bonus.');
-  else if (onTimeCount === campSize - 1) lines.push('So close! The fire held steady.');
-  else lines.push('The fire burned low. No bonus today, but tonight is a fresh start.');
+  if (outcome.fullCamp) lines.push('Everyone slept well! The fire roared and everyone gets +20% damage today.');
+  else if (outcome.size === 1) lines.push('Invite friends at the signpost to earn the camp bonus.');
+  else if (outcome.pending) lines.push('If everyone still asleep wakes up rested, the whole camp gets +20% today.');
+  else lines.push('No camp bonus today, but tonight is a fresh start.');
 
-  recordNight({ night: tonight.night || nightKey(new Date()), you: tonight.you, early: tonight.early, onTimeCount, campSize });
+  if (well) {
+    addChest(rollChest(outcome.well, outcome.fullCamp, tonight.you));
+    lines.push(outcome.fullCamp ? 'And a golden dream chest turned up by your tent!' : 'A dream chest turned up by your tent. Go and open it!');
+  } else {
+    lines.push(`Get ${String(goal).replace('.5', '½')} hours of sleep tonight and a dream chest will be waiting in the morning.`);
+  }
+
+  recordNight({
+    night: tonight.night || nightKey(new Date()), you: tonight.you, early: tonight.early,
+    hours, goal, sleptWell: well, wellCount: outcome.well, campSize: outcome.size
+  });
+  const dream = pickDream({ well, wellCount: outcome.well, fullCamp: outcome.fullCamp });
 
   state.tonight = null;
   state.lastWake = Date.now();
@@ -2761,28 +3754,291 @@ async function wakeUp() {
   playSound('wake');
   closePanels();
   if (!scene || scene.type !== 'camp') enterCamp();
-  await playMorning(campers, fireBefore, state.fire, lines);
+  await playMorning(campers.map((camper) => ({ ...camper, status: sleepStatus(camper) })), fireBefore, state.fire, lines, dream);
+}
+
+// Friends who sleep in finish their night after you're up, so the fire and
+// the camp bonus catch up as they wake. The bonus is never taken away.
+function refreshLastNight() {
+  const last = state.lastSleep;
+  if (!last || !inRealCamp() || state.tonight || (scene && scene.cutscene)) return;
+  if (Date.now() - state.lastWake > 16 * 3600000) return;
+  const campers = getCampers(last.night);
+  campers[0] = { ...campers[0], onTime: last.onTime, awake: true, hours: last.hours, sleptWell: last.sleptWell };
+  const outcome = nightOutcome(campers);
+  const hadBonus = state.bonus;
+  const bonus = hadBonus || outcome.fullCamp;
+  if (bonus === hadBonus && outcome.fire === state.fire) return;
+  state.bonus = bonus;
+  state.fire = outcome.fire;
+  save();
+  if (bonus && !hadBonus) {
+    toast('Everyone slept well! Camp +20% for the rest of the day.', 'cheer');
+    playSound('cheer');
+  }
 }
 
 function cutscenePose(camper, seat, elapsed) {
+  if (camper.status === 'asleep') return 'tent';   // sleeping in
   const awake = elapsed > DAWN_SECONDS + seat * 0.6;
-  if (!awake) return poseFor(camper);
-  return camper.onTime ? 'refreshed' : 'dozing';
+  if (!awake) return camper.status === 'missing' ? 'phone' : 'tent';
+  return camper.status === 'well' ? 'refreshed' : 'dozing';
 }
 
-async function playMorning(campers, fireFrom, fireTo, lines) {
+async function playMorning(campers, fireFrom, fireTo, lines, dream = null) {
   const s = scene;
   const home = homeSpot(0);
   placeEntity(s.hero, home.x, home.y);
-  s.cutscene = { start: performance.now(), campers, fireFrom, fireTo };
+  // the dawn waits until the dream is over
+  s.cutscene = { start: Infinity, campers, fireFrom, fireTo };
   syncActivity();
   renderAll();
+  if (dream) await playDream(dream);
+  s.cutscene.start = performance.now();
 
   await wait(1600);
   await say(lines, { speaker: 'Campfire', portrait: 'fire' });
 
   s.cutscene = null;
   syncCampers();
+  if (state.chest) {
+    syncChest();
+    burst(CHEST_SPOT.x * TILE + 8, CHEST_SPOT.y * TILE + 8, '#fff3a0', 12, 35);
+    playSound('pickup');
+  }
+  renderAll();
+}
+
+// ----- dreams -----
+// A short dream plays before the dawn. Its mood follows how you slept.
+const SHEEP_ART = art([
+  '....eeee........',
+  '..eeeeeeee......',
+  '.eeeeeeeeee11...',
+  '.eeeeeeeeee1e1..',
+  '.eeeeeeeeee111..',
+  '..eeeeeeeee.....',
+  '...1.1...1.1....',
+  '...1.1...1.1....'
+]);
+
+const DREAMS = {
+  sweet: [
+    'You dreamt the whole camp was floating over the dungeon on one enormous pillow.',
+    'You dreamt everyone was toasting marshmallows on a campfire made of stars.',
+    'You dreamt your friends held the cave door open for you. It was a very polite cave.'
+  ],
+  calm: [
+    'You counted sheep. Somewhere after the hundredth, you lost count, happily.',
+    'You dreamt of a quiet meadow where every task was already done.',
+    'You dreamt the fire told you a long, slow story about clouds.'
+  ],
+  jumbled: [
+    'You dreamt "{task}" grew legs and chased you around {place}.',
+    'You dreamt you were late for an exam in a subject that does not exist.',
+    'You dreamt your phone kept buzzing, and every message just said "sleep".'
+  ],
+  wren: [
+    'Far below, a lantern bobbed in the dark. Someone was humming the camp lullaby.',
+    'You dreamt of footprints going down the stairs. One more floor, then one more.',
+    'A voice in the dark whispered, "Just one more floor..." Then it yawned.'
+  ],
+  wrenHome: [
+    'You dreamt Wren waved from beside the fire, then went to bed right on time.',
+    'You dreamt the Night Lantern was glowing again, and Wren was snoring next to it.'
+  ]
+};
+
+function pickDream({ well, wellCount, fullCamp }) {
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  let mood;
+  if (!well) mood = 'jumbled';
+  else if (state.artifacts.length > 0 && Math.random() < 0.3) mood = 'wren';
+  else mood = fullCamp || wellCount >= 3 ? 'sweet' : 'calm';
+
+  const task = state.tasks[0] || null;
+  let text = pick(mood === 'wren' && state.artifacts.length >= ARTIFACTS.length ? DREAMS.wrenHome : DREAMS[mood]);
+  if (text.includes('{task}') && !task) text = DREAMS.jumbled[1];
+  text = text.replace('{task}', task ? task.name : '').replace('{place}', task ? placeName(task) : 'the cave');
+  return { mood, text, monster: task ? monsterFor(task).frames[0] : MONSTERS[0].frames[0] };
+}
+
+async function playDream(dream) {
+  scene.dream = { ...dream, start: performance.now(), endAt: 0, friends: getCampers().slice(1).map((camper) => camper.sprite) };
+  await wait(900);
+  await say([dream.text], { speaker: 'Dream', portrait: null });
+  scene.dream.endAt = performance.now() + 600;
+  await wait(600);
+  scene.dream = null;
+}
+
+// drawn over the whole view, in screen pixels
+function drawDream(now) {
+  const d = scene.dream;
+  let alpha = clamp((now - d.start) / 800, 0, 1);
+  if (d.endAt) alpha *= clamp((d.endAt - now) / 600, 0, 1);
+  const W = view.width;
+  const H = view.height;
+  const cx = Math.round(W / 2);
+  const cy = Math.round(H * 0.38);
+  const t = reduceMotion ? 0 : now - d.start;
+  const bob = Math.round(Math.sin(t / 500) * 2);
+  const cloud = (x, y, width) => {
+    ctx.globalAlpha = alpha * 0.7;
+    ctx.fillStyle = '#efe9ff';
+    ctx.fillRect(x + 2, y, width - 4, 2);
+    ctx.fillRect(x, y + 2, width, 3);
+    ctx.globalAlpha = alpha;
+  };
+
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = d.mood === 'jumbled' ? '#21123a' : '#140e38';
+  ctx.fillRect(0, 0, W, H);
+  for (const [fx, fy, phase] of STARS) {
+    ctx.globalAlpha = alpha * ((Math.floor(t / 400) + phase) % 7 === 0 ? 0.3 : 0.9);
+    ctx.fillStyle = '#efe9ff';
+    ctx.fillRect(Math.round(fx * W), Math.round((fy / 60) * H), 1, 1);
+  }
+  ctx.globalAlpha = alpha * 0.16;
+  ctx.fillStyle = d.mood === 'wren' ? '#ffb86b' : '#b58cff';
+  [60, 44, 30].forEach((r) => ctx.fillRect(cx - r, cy - Math.round(r * 0.6), r * 2, Math.round(r * 1.2)));
+  ctx.globalAlpha = alpha;
+
+  if (d.mood === 'jumbled') {
+    ctx.fillStyle = '#6b5bd6';
+    for (let i = 0; i < 26; i++) {
+      const angle = i * 0.5 + t / 700;
+      const radius = 8 + i * 2.4;
+      ctx.fillRect(Math.round(cx + Math.cos(angle) * radius), Math.round(cy + Math.sin(angle) * radius * 0.5), 1, 1);
+    }
+    const angle = t / 450;
+    ctx.drawImage(spriteCanvas(d.monster, { flip: Math.sin(angle) > 0 }),
+      Math.round(cx + Math.cos(angle) * 58 - 8), Math.round(cy + Math.sin(angle * 1.3) * 22 - 8));
+  }
+  if (d.mood === 'sweet') {
+    const friends = (d.friends.length ? d.friends : PRACTICE_FRIENDS.map((friend) => friend.sprite)).slice(0, 3);
+    friends.forEach((sprite, i) => {
+      const angle = t / 1800 + (i * Math.PI * 2) / friends.length;
+      const x = Math.round(cx + Math.cos(angle) * 56 - 8);
+      const y = Math.round(cy + Math.sin(angle) * 22 - 8);
+      cloud(x - 3, y + 14, 22);
+      ctx.drawImage(spriteCanvas(sprite), x, y);
+    });
+    cloud(cx - 20, cy + 15, 40);
+  }
+  if (d.mood === 'calm') {
+    const ground = cy + 36;
+    ctx.fillStyle = '#4a3f94';
+    ctx.fillRect(cx - 80, ground, 160, 1);
+    ctx.fillStyle = '#b07a5a';
+    ctx.fillRect(cx - 7, ground - 10, 2, 10);
+    ctx.fillRect(cx + 5, ground - 10, 2, 10);
+    ctx.fillRect(cx - 9, ground - 8, 18, 2);
+    ctx.fillRect(cx - 9, ground - 4, 18, 2);
+    const hop = (t % 1600) / 1600;
+    ctx.drawImage(spriteCanvas(SHEEP_ART), Math.round(cx - 78 + hop * 140), Math.round(ground - 16 - Math.sin(hop * Math.PI) * 18));
+    drawTinyNumber(Math.floor(t / 1600) + 1, cx + 46, cy - 30, '#efe9ff');
+  }
+  if (d.mood === 'wren') {
+    const lx = cx + 50;
+    const ly = cy - 36;
+    ctx.globalAlpha = alpha * (0.25 + 0.15 * Math.sin(t / 300));
+    ctx.fillStyle = '#ffb86b';
+    ctx.fillRect(lx - 10, ly - 8, 36, 32);
+    ctx.fillRect(lx - 4, ly - 14, 24, 44);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(spriteCanvas(ICONS.lantern), lx, ly, 16, 16);
+    ctx.fillStyle = '#8a80b8';
+    for (let i = 0; i < 6; i++) ctx.fillRect(lx - 8 - i * 12, ly + 24 + i * 6 + (i % 2) * 2, 3, 2);
+  }
+
+  // the dreamer, fast asleep
+  const wobble = d.mood === 'jumbled' ? Math.round(Math.sin(t / 90)) : 0;
+  ctx.drawImage(spriteCanvas(heroSprite()), cx - 16 + wobble, cy - 16 + bob, 32, 32);
+  drawLabel('z', cx + 20, cy - 14 - (Math.floor(t / 500) % 3) * 4, '#b58cff');
+  ctx.globalAlpha = 1;
+}
+
+// ----- the morning dream chest -----
+// It comes from meeting your sleep goal. More friends who slept well means a
+// fuller chest, and making your bedtime adds a little. It never depends on
+// going to bed extra early or on past nights: only last night counts.
+function rollChest(wellCount, fullCamp, madeBedtime) {
+  const chest = {
+    shards: CHEST_SHARDS + Math.max(0, wellCount - 1) * CHEST_SHARDS_PER_FRIEND
+      + (fullCamp ? CHEST_FULL_CAMP_SHARDS : 0) + (madeBedtime ? CHEST_BEDTIME_SHARDS : 0),
+    items: [],
+    keepsakes: [],
+    golden: fullCamp
+  };
+  if (fullCamp || Math.random() < CHEST_ITEM_CHANCE) {
+    chest.items.push(SUPPLIES[Math.floor(Math.random() * SUPPLIES.length)].id);
+  }
+  const unowned = COSMETICS.filter((item) => item.from === 'chest' && !state.owned.includes(item.id));
+  const chance = state.settings.demo ? 0.5 : CHEST_KEEPSAKE_CHANCE * (fullCamp ? 2 : 1);
+  if (unowned.length && Math.random() < chance) {
+    chest.keepsakes.push(unowned[Math.floor(Math.random() * unowned.length)].id);
+  }
+  return chest;
+}
+
+// a chest you haven't opened yet just gets fuller, so nothing is lost
+function addChest(chest) {
+  const old = state.chest;
+  state.chest = !old ? chest : {
+    shards: old.shards + chest.shards,
+    items: [...old.items, ...chest.items],
+    keepsakes: [...new Set([...old.keepsakes, ...chest.keepsakes])],
+    golden: old.golden || chest.golden
+  };
+}
+
+function syncChest() {
+  if (!scene || scene.type !== 'camp') return;
+  let prop = scene.props.find((p) => p.kind === 'chest' && !p.openedAt);
+  if (state.chest && !prop) {
+    prop = { kind: 'chest', ...CHEST_SPOT, height: 6 };
+    scene.props.push(prop);
+  }
+  if (prop) prop.golden = Boolean(state.chest && state.chest.golden);
+}
+
+async function openChest(prop) {
+  const chest = state.chest;
+  if (!chest || prop.openedAt) return;
+  prop.openedAt = performance.now();
+  state.chest = null;
+  chest.items.forEach((id) => { state.items[id] = (state.items[id] || 0) + 1; });
+  const keepsakes = chest.keepsakes.map(cosmetic).filter(Boolean);
+  keepsakes.forEach((item) => { if (!state.owned.includes(item.id)) state.owned.push(item.id); });
+  gainShards(chest.shards);
+
+  const x = prop.x * TILE + 8;
+  const y = prop.y * TILE + 4;
+  playSound('chest');
+  burst(x, y, chest.golden ? '#ffd166' : '#fff3a0', 14, 45);
+  shardShower(x, y, Math.min(12, chest.shards));
+  renderAll();
+
+  const found = [`${chest.shards} dream shards`, ...chest.items.map((id) => SUPPLIES.find((item) => item.id === id).one)];
+  const lines = [`Inside: ${listJoin(found)}.`];
+  let choices = null;
+  if (keepsakes.length) {
+    await wait(700);
+    playSound('badge');
+    flourish('DREAM FIND!', listJoin(keepsakes.map((item) => item.name)), keepsakes[0]);
+    lines.push(`And tucked underneath, something the market stall doesn't sell: the ${listJoin(keepsakes.map((item) => item.name))}!`);
+    choices = [keepsakes[0].kind === 'hat' ? 'Wear it' : 'Use it', 'Later'];
+  }
+  const choice = await say(lines, { speaker: 'Dream chest', portrait: ICONS.chest, choices });
+  if (keepsakes.length && choice === 0) {
+    state.look[keepsakes[0].kind] = keepsakes[0].id;
+    refreshHero();
+  }
+  save();
+  setTimeout(() => {
+    if (scene) scene.props = scene.props.filter((p) => p !== prop);
+  }, 600);
   renderAll();
 }
 
@@ -2821,6 +4077,89 @@ function nightLevel(now) {
   return 0.25;
 }
 
+// ----- the weekly camp goal -----
+// floors cleared this week in the practice camp: yours and Mira, Sam and Jo's
+function countPracticeFloor(count = 1) {
+  const week = weekKey();
+  if (state.weekFloors.week !== week) state.weekFloors = { week, count: 0 };
+  state.weekFloors.count += count;
+}
+
+// a different campfire colour is up for grabs each week
+function goalReward(week) {
+  const fires = COSMETICS.filter((item) => item.from === 'goal');
+  const weekNumber = Math.round(Date.parse(`${week}T00:00:00Z`) / (7 * 86400000));
+  return fires[((weekNumber % fires.length) + fires.length) % fires.length];
+}
+
+function goalPrize(goal) {
+  return state.owned.includes(goal.reward.id)
+    ? `${GOAL_SHARDS * 2} dream shards`
+    : `${goal.reward.name} for the campfire and ${GOAL_SHARDS} shards`;
+}
+
+// floors and good nights per camper; each camp picks its own
+function goalTargets() {
+  if (inRealCamp()) return { ...GOAL_DEFAULTS, ...(campData.goal || {}) };
+  return state.goalTargets;
+}
+
+// Real camps count floors on the server and good nights (sleep goal met)
+// from everyone's check-ins. The practice camp counts them in this browser.
+function campGoal() {
+  if (state.camp && !campData) return null;
+  const week = weekKey();
+  const size = getCampers().length;
+  let floors;
+  let nights;
+  if (inRealCamp()) {
+    floors = (campData.weeks && campData.weeks[week]) || 0;
+    nights = Object.entries(campData.nights)
+      .filter(([night]) => weekOfNight(night) === week)
+      .reduce((sum, [, checkins]) => sum + Object.values(checkins).filter((checkin) => checkin.sleptWell).length, 0);
+  } else {
+    floors = state.weekFloors.week === week ? state.weekFloors.count : 0;
+    nights = state.history
+      .filter((entry) => weekOfNight(entry.night) === week)
+      .reduce((sum, entry) => sum + (entry.wellCount ?? entry.onTimeCount ?? 0), 0);
+  }
+  const each = goalTargets();
+  const floorTarget = size * each.floors;
+  const nightTarget = size * each.nights;
+  return {
+    week, floors, nights, floorTarget, nightTarget, each,
+    reward: goalReward(week),
+    done: floors >= floorTarget && nights >= nightTarget,
+    claimed: state.goalsClaimed.includes(week),
+    daysLeft: 7 - ((new Date().getDay() + 6) % 7)
+  };
+}
+
+// Everyone collects the prize on their own screen once the goal is hit.
+function checkGoal() {
+  const goal = campGoal();
+  if (!goal || !goal.done || goal.claimed || isBusy()) return;
+  state.goalsClaimed = [...state.goalsClaimed, goal.week].slice(-8);
+  const reward = goal.reward;
+  const isNew = !state.owned.includes(reward.id);
+  const applied = isNew && !state.look.fire;
+  if (isNew) state.owned.push(reward.id);
+  if (applied) state.look.fire = reward.id;
+  gainShards(isNew ? GOAL_SHARDS : GOAL_SHARDS * 2);
+  save();
+
+  playSound('victory');
+  flourish('CAMP GOAL!', isNew ? `${reward.name} unlocked` : `+${GOAL_SHARDS * 2} dream shards`, reward);
+  if (scene && scene.type === 'camp') {
+    const fire = scene.props.find((p) => p.kind === 'fire');
+    burst(fire.x * TILE + 8, fire.y * TILE + 4, fireColors()[1], 18, 50);
+  }
+  if (!isNew) log(`The camp hit this week's goal! +${GOAL_SHARDS * 2} dream shards.`);
+  else if (applied) log(`The camp hit this week's goal! The campfire now burns as ${reward.name}, and you got ${GOAL_SHARDS} shards.`);
+  else log(`The camp hit this week's goal! ${reward.name} is yours (switch to it at the market stall), and you got ${GOAL_SHARDS} shards.`);
+  renderOpenPanels();
+}
+
 function checkReminder() {
   if (!state.settings.reminders || state.tonight) return;
   const offset = minutesPastBedtime();
@@ -2846,16 +4185,20 @@ function notify(text) {
 function recordNight(entry) {
   // with real time, waking up twice in one night replaces the earlier entry.
   // demo runs always add a new column so judges can watch the chart fill up.
-  const usingRealTime = forcedResult() === 'auto';
+  const usingRealTime = !state.settings.demo;
   const history = state.history.filter((old) => !(usingRealTime && old.night === entry.night));
   history.push(entry);
   state.history = history.slice(-HISTORY_NIGHTS);
 }
 
 function describeNight(entry) {
-  const you = entry.you ? (entry.early ? 'turned in early' : 'on time') : 'late';
-  return `${weekdayOf(entry.night)}: you ${you}, ${entry.onTimeCount} of ${entry.campSize} on time`;
+  const day = weekdayOf(entry.night);
+  if (entry.hours == null) return `${day}: you ${entry.you ? 'on time' : 'late'}, ${entry.onTimeCount} of ${entry.campSize} on time`;
+  const bedtime = entry.you ? (entry.early ? ', turned in early' : ', in bed on time') : '';
+  return `${day}: you slept ${formatHours(entry.hours)} of your ${goalText(entry.goal)} goal${bedtime}, ${entry.wellCount} of ${entry.campSize} slept well`;
 }
+
+const CHART_HOURS = 11;   // hours at the top of the chart
 
 function renderHistory() {
   const history = state.history;
@@ -2865,14 +4208,16 @@ function renderHistory() {
   }
 
   const columns = history.map((entry) => {
-    const friendsOnTime = entry.onTimeCount - (entry.you ? 1 : 0);
-    const blocks = [`<i class="block ${entry.you ? 'you' : ''}"></i>`];
-    for (let i = 1; i < entry.campSize; i++) blocks.push(`<i class="block ${i <= friendsOnTime ? 'friend' : ''}"></i>`);
-    const yourLabel = entry.you ? (entry.early ? 'early' : 'zz') : 'late';
+    const hasHours = entry.hours != null;
+    const height = hasHours ? Math.min(100, (entry.hours / CHART_HOURS) * 100) : 0;
+    const goalLine = hasHours ? `<b style="bottom: ${Math.min(100, (entry.goal / CHART_HOURS) * 100)}%"></b>` : '';
+    const youWell = hasHours ? entry.sleptWell : entry.you;
+    const friendsWell = Math.max(0, (entry.wellCount ?? entry.onTimeCount ?? 0) - (youWell ? 1 : 0));
     return `
       <div class="night" title="${escapeHtml(describeNight(entry))}">
-        <div class="night-blocks">${blocks.join('')}</div>
-        <span class="night-you ${entry.you ? 'on-time' : 'late'}">${yourLabel}</span>
+        <span class="night-hours ${entry.sleptWell ? 'on-time' : ''}">${hasHours ? shortHours(entry.hours) : '–'}</span>
+        <div class="night-bar"><i class="${entry.sleptWell ? '' : 'short'}" style="height: ${height}%"></i>${goalLine}</div>
+        <span class="night-extra">${entry.you ? '<span class="moon">☾</span>' : ''}${'•'.repeat(friendsWell)}</span>
         <span class="night-day">${weekdayOf(entry.night)}</span>
       </div>`;
   });
@@ -3085,9 +4430,10 @@ function drawShard(item, now) {
 }
 
 const tentCache = {};
-function tentArt(color) {
-  if (!tentCache[color]) {
-    tentCache[color] = paintCanvas(24, 20, (g) => {
+function tentArt(color, stars = false) {
+  const key = color + (stars ? '*' : '');
+  if (!tentCache[key]) {
+    tentCache[key] = paintCanvas(24, 20, (g) => {
       for (let row = 0; row < 18; row++) {
         const half = Math.round((row * 11) / 17);
         g.fillStyle = '#1a1640';
@@ -3103,9 +4449,20 @@ function tentArt(color) {
         g.fillRect(12 - half, row + 1, half * 2 + 1, 1);
       }
       g.fillRect(0, 19, 24, 1);
+      if (stars) {
+        g.fillStyle = '#fff3a0';
+        [[8, 10], [15, 13], [6, 16], [12, 5], [18, 17]].forEach(([x, y]) => g.fillRect(x, y, 1, 1));
+      }
     });
   }
-  return tentCache[color];
+  return tentCache[key];
+}
+
+// your tent and your campmates' tents can be recoloured at the market stall
+function tentStyle(seat, occupant) {
+  const id = seat === 0 ? state.look.tent : occupant && occupant.camper ? occupant.camper.tent : null;
+  const style = cosmetic(id);
+  return style && style.kind === 'tent' ? style : { color: TENT_COLORS[seat], stars: false };
 }
 
 function drawProp(prop, now) {
@@ -3123,13 +4480,14 @@ function drawProp(prop, now) {
 
     const height = 3 + Math.round(level * 13);
     const flicker = reduceMotion ? 0 : Math.floor(now / 110);
+    const [core, middle, tips] = fireColors();
     for (let col = 0; col < 8; col++) {
       const centre = 1 - Math.abs(col - 3.5) / 4;
       const wave = ((col * 7 + flicker * 3) % 5) - 2;
       const columnHeight = Math.max(1, Math.round(height * (0.4 + 0.6 * centre) + wave * 0.6));
       for (let i = 0; i < columnHeight; i++) {
         const along = i / columnHeight;
-        ctx.fillStyle = along < 0.35 ? '#fff3a0' : along < 0.7 ? '#ffb86b' : '#ff6b8a';
+        ctx.fillStyle = along < 0.35 ? core : along < 0.7 ? middle : tips;
         ctx.fillRect(px + 4 + col, py + 10 - i, 1, 1);
       }
     }
@@ -3138,15 +4496,56 @@ function drawProp(prop, now) {
 
   if (prop.kind === 'tent') {
     const occupant = prop.seat === 0 ? scene.hero : scene.entities.find((e) => e.kind === 'camper' && e.seat === prop.seat);
+    const style = tentStyle(prop.seat, occupant);
     ctx.globalAlpha = occupant ? 1 : 0.45;
-    ctx.drawImage(tentArt(TENT_COLORS[prop.seat]), px - 4, py - 4);
+    ctx.drawImage(tentArt(style.color, style.stars), px - 4, py - 4);
     if (occupant && occupant.pose === 'tent') {
       // a warm glow inside means someone's tucked in
       ctx.fillStyle = '#ffb86b';
       ctx.globalAlpha = 0.5;
       ctx.fillRect(px + 7, py + 10, 3, 5);
+      ctx.globalAlpha = 1;
+      // and their pet curls up outside
+      const pet = prop.seat === 0 ? state.look.pet : occupant.pet;
+      if (pet) drawPet(pet, px + 14, py + 15, -1, now, false);
     }
     ctx.globalAlpha = 1;
+    return;
+  }
+
+  if (prop.kind === 'chest') {
+    if (scene.cutscene) return;   // it turns up once everyone's awake
+    const open = Boolean(prop.openedAt);
+    const lift = open || reduceMotion ? 0 : Math.max(0, Math.round(Math.sin(now / 200) * 2));
+    const [body, lid, band] = prop.golden ? ['#ffd166', '#fff3a0', '#ffb86b'] : ['#b07a5a', '#d39a72', '#7a5040'];
+    const y = py - lift;
+    ctx.fillStyle = 'rgba(5, 3, 20, 0.4)';
+    ctx.fillRect(px + 2, py + 14, 12, 2);
+    ctx.fillStyle = '#1a1640';
+    ctx.fillRect(px + 2, y + 7, 12, 8);
+    ctx.fillStyle = body;
+    ctx.fillRect(px + 3, y + 8, 10, 6);
+    ctx.fillStyle = band;
+    ctx.fillRect(px + 3, y + 10, 10, 1);
+    ctx.fillStyle = '#1a1640';
+    if (open) {
+      ctx.fillRect(px + 2, y + 1, 12, 5);
+      ctx.fillStyle = lid;
+      ctx.fillRect(px + 3, y + 2, 10, 3);
+      ctx.fillStyle = '#fff3a0';
+      ctx.fillRect(px + 4, y + 7, 8, 1);   // light spilling out
+    } else {
+      ctx.fillRect(px + 2, y + 3, 12, 5);
+      ctx.fillStyle = lid;
+      ctx.fillRect(px + 3, y + 4, 10, 3);
+      ctx.fillStyle = '#fff3a0';
+      ctx.fillRect(px + 7, y + 6, 2, 3);   // the clasp
+      if (!reduceMotion && Math.floor(now / 300) % 4 === 0) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(px + 13, y, 1, 3);
+        ctx.fillRect(px + 12, y + 1, 3, 1);
+      }
+    }
     return;
   }
 
@@ -3164,6 +4563,30 @@ function drawProp(prop, now) {
       ctx.fillStyle = i % 2 ? '#fff3a0' : '#ff9ec4';
       ctx.fillRect(px + 1 + i * 4, py - 5 + (i % 2) * 2, 3, 5);
     }
+    return;
+  }
+
+  if (prop.kind === 'shop') {
+    // a little cart with a striped awning
+    ctx.fillStyle = 'rgba(5, 3, 20, 0.4)';
+    ctx.fillRect(px, py + 14, 16, 2);
+    ctx.fillStyle = '#4a3450';
+    ctx.fillRect(px + 1, py - 6, 2, 20);
+    ctx.fillRect(px + 13, py - 6, 2, 20);
+    ctx.fillStyle = '#7a5a6a';
+    ctx.fillRect(px - 1, py + 4, 18, 8);
+    ctx.fillStyle = '#5c4256';
+    ctx.fillRect(px - 1, py + 10, 18, 2);
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = i % 2 ? '#efe9ff' : '#ff9ec4';
+      ctx.fillRect(px - 2 + i * 4, py - 9, 4, 5);
+    }
+    ctx.fillStyle = '#ffb86b';
+    ctx.fillRect(px + 3, py + 1, 3, 3);
+    ctx.fillStyle = '#7fd0ff';
+    ctx.fillRect(px + 9, py + 1, 3, 3);
+    ctx.fillStyle = '#fff3a0';
+    ctx.fillRect(px + 10, py + 1, 1, 1);
     return;
   }
 
@@ -3198,6 +4621,11 @@ function drawEntity(entity, now) {
     }
   }
 
+  if (entity.trembleUntil && now < entity.trembleUntil && !reduceMotion) {
+    offsetX += Math.round(Math.random() * 2 - 1);
+    offsetY += Math.round(Math.random() * 2 - 1);
+  }
+
   let alpha = entity.alpha;
   let float = entity.float ? entity.float + (reduceMotion ? 0 : Math.round(Math.sin((now + entity.phase) / 300) * 2)) : 0;
   if (entity.fleeing) {
@@ -3218,7 +4646,8 @@ function drawEntity(entity, now) {
 
   const frames = entity.frames;
   const pixels = frames[Math.floor((now + entity.phase) / 260) % frames.length];
-  const image = spriteCanvas(pixels, { flip: entity.facing < 0, flash: now < entity.flashUntil });
+  const flash = now < entity.flashUntil && (!entity.flicker || Math.floor(now / 70) % 2 === 0);
+  const image = spriteCanvas(pixels, { flip: entity.facing < 0, flash });
 
   if (entity.pose === 'dozing') {
     // slumped over and snoozing
@@ -3229,12 +4658,30 @@ function drawEntity(entity, now) {
   }
   ctx.globalAlpha = 1;
 
+  const pet = entity.kind === 'hero' ? state.look.pet : entity.pet;
+  if (pet) drawPet(pet, centreX + offsetX, footY, entity.facing, now, moving, alpha);
+
   if (entity.pose === 'phone') {
     ctx.fillStyle = '#7fd0ff';
     ctx.globalAlpha = reduceMotion || Math.floor(now / 300) % 2 ? 1 : 0.6;
     ctx.fillRect(Math.round(centreX + 3), footY - 7, 3, 2);
     ctx.globalAlpha = 1;
   }
+}
+
+// a pet trots along at its owner's heels (a moth flutters at head height)
+function drawPet(id, ownerX, footY, facing, now, moving, alpha = 1) {
+  const pet = PETS[id];
+  if (!pet) return;
+  const frame = pet.frames[reduceMotion ? 0 : Math.floor(now / 160) % pet.frames.length];
+  const hop = reduceMotion || !moving ? 0 : (Math.floor(now / 90) % 2) * 2;
+  const hover = pet.flies ? 9 + (reduceMotion ? 0 : Math.round(Math.sin(now / 260) * 2)) : 0;
+  const x = Math.round(ownerX - facing * 9 - 4);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = 'rgba(5, 3, 20, 0.45)';
+  ctx.fillRect(x + (pet.flies ? 2 : 1), footY - 1, pet.flies ? 4 : 6, 2);
+  ctx.drawImage(spriteCanvas(frame, { flip: facing < 0 }), x, Math.round(footY - 7 - hop - hover));
+  ctx.globalAlpha = 1;
 }
 
 function drawLabel(text, x, y, color = '#efe9ff') {
@@ -3247,9 +4694,80 @@ function drawLabel(text, x, y, color = '#efe9ff') {
   ctx.fillText(text, x, y);
 }
 
+const DIGIT_ROWS = {
+  0: ['111', '101', '101', '101', '111'],
+  1: ['010', '110', '010', '010', '111'],
+  2: ['111', '001', '111', '100', '111'],
+  3: ['111', '001', '111', '001', '111'],
+  4: ['101', '101', '111', '001', '001'],
+  5: ['111', '100', '111', '001', '111'],
+  6: ['111', '100', '111', '101', '111'],
+  7: ['111', '001', '010', '010', '010'],
+  8: ['111', '101', '111', '101', '111'],
+  9: ['111', '101', '111', '001', '111']
+};
+
+function drawTinyNumber(number, x, y, color) {
+  const digits = String(number).split('');
+  // a dark outline first, so the number reads on any ground
+  for (const outline of [true, false]) {
+    ctx.fillStyle = outline ? '#0b0820' : color;
+    digits.forEach((digit, i) => {
+      DIGIT_ROWS[digit].forEach((row, r) => {
+        [...row].forEach((on, c) => {
+          if (on !== '1') return;
+          const px = x + i * 4 + c;
+          const py = y + r;
+          if (outline) ctx.fillRect(px - 1, py - 1, 3, 3);
+          else ctx.fillRect(px, py, 1, 1);
+        });
+      });
+    });
+  }
+}
+
+// a badge and level number floating over a hero; the camp leader gets a crown
+function drawLevelTag(level, centreX, bottomY, now, { leader = false } = {}) {
+  const badge = badgeFor(level);
+  const width = 9 + 2 + String(level).length * 4 - 1;
+  const left = Math.round(centreX - width / 2);
+  const top = Math.round(bottomY - 9);
+
+  if (badge.glow && !reduceMotion) {
+    ctx.globalAlpha = 0.25 + 0.15 * Math.sin(now / 300);
+    ctx.fillStyle = badge.glow;
+    ctx.fillRect(left - 2, top + 2, 13, 5);
+    ctx.fillRect(left + 2, top - 2, 5, 13);
+    ctx.fillRect(left, top, 9, 9);
+    ctx.globalAlpha = 1;
+  }
+  ctx.drawImage(spriteCanvas(badge.pixels), left, top);
+  if (badge.sparkle && !reduceMotion) {
+    const spots = [[1, 1], [7, 2], [6, 7], [2, 6]];
+    const [sx, sy] = spots[Math.floor(now / 450) % spots.length];
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(left + sx, top + sy, 1, 1);
+    if (Math.floor(now / 225) % 2) {
+      ctx.fillRect(left + sx - 1, top + sy, 3, 1);
+      ctx.fillRect(left + sx, top + sy - 1, 1, 3);
+    }
+  }
+  drawTinyNumber(level, left + 11, top + 2, leader ? '#ffd166' : '#efe9ff');
+
+  if (leader) {
+    ctx.fillStyle = '#0b0820';
+    ctx.fillRect(left + 1, top - 6, 7, 5);
+    ctx.fillStyle = '#ffd166';
+    [[2, -5], [4, -5], [6, -5]].forEach(([dx, dy]) => ctx.fillRect(left + dx, top + dy, 1, 1));
+    ctx.fillRect(left + 2, top - 4, 5, 2);
+  }
+}
+
 function drawLabels(now) {
   const s = scene;
   if (s.type === 'camp') {
+    const ranks = campRanks();
+    const leader = ranks.length > 1 && ranks[0].level > ranks[1].level ? ranks[0].id : null;
     for (const entity of s.entities) {
       if (entity.kind !== 'camper' && entity.kind !== 'hero') continue;
       const camper = entity.camper;
@@ -3271,8 +4789,18 @@ function drawLabels(now) {
         color = '#ffb86b';
       }
       drawLabel(label, Math.round(x), Math.round(y), color);
+      if (!entity.hidden) {
+        const id = entity.kind === 'hero' ? 'you' : entity.camperId;
+        const level = entity.kind === 'hero' ? state.level : (camper && camper.level) || 1;
+        drawLevelTag(level, entity.rx * TILE + 8, entity.ry * TILE - 3, now, { leader: id === leader });
+      }
     }
     return;
+  }
+
+  drawLevelTag(state.level, s.hero.rx * TILE + 8, s.hero.ry * TILE - 3, now);
+  for (const partner of s.entities) {
+    if (partner.kind === 'partner') drawLevelTag(partner.level || 1, partner.rx * TILE + 8, partner.ry * TILE - 3, now);
   }
 
   const boss = s.boss;
@@ -3282,8 +4810,11 @@ function drawLabels(now) {
     drawLabel(boss.name, Math.round(x), Math.round(y), '#ff9ec4');
     const task = s.task;
     const width = 28;
+    boss.shownHp = boss.shownHp == null ? task.hp : boss.shownHp + (task.hp - boss.shownHp) * 0.06;
     ctx.fillStyle = '#0b0820';
     ctx.fillRect(Math.round(x - width / 2) - 1, Math.round(y) + 3, width + 2, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(Math.round(x - width / 2), Math.round(y) + 4, Math.round(width * clamp(boss.shownHp / task.max, 0, 1)), 2);
     ctx.fillStyle = '#ff9ec4';
     ctx.fillRect(Math.round(x - width / 2), Math.round(y) + 4, Math.round(width * clamp(task.hp / task.max, 0, 1)), 2);
   }
@@ -3308,6 +4839,56 @@ function drift(x, y, { text = null, color = '#a99fd6', vx = 4, vy = -10, life = 
   scene.particles.push({ x, y, vx, vy, gravity: 0, born: performance.now(), life, color, size, text });
 }
 
+// shards that pop out of a defeated boss, then fly into the hero
+function shardShower(x, y, count) {
+  if (!scene) return;
+  const now = performance.now();
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const delay = 150 + i * 70;
+    if (!reduceMotion) {
+      scene.particles.push({
+        homing: true, born: now, delay, duration: 450, life: delay + 450,
+        sx: x + Math.cos(angle) * (10 + Math.random() * 10),
+        sy: y + Math.sin(angle) * (8 + Math.random() * 8)
+      });
+    }
+    setTimeout(() => playSound('coin'), delay + 450);
+  }
+}
+
+function drawHomingShard(p, now) {
+  const t = clamp((now - p.born - p.delay) / p.duration, 0, 1);
+  const hero = scene.hero;
+  const tx = hero.rx * TILE + 8;
+  const ty = hero.ry * TILE + 6;
+  const x = Math.round(p.sx + (tx - p.sx) * t * t);
+  const y = Math.round(p.sy + (ty - p.sy) * t * t - Math.sin(t * Math.PI) * 10);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#7fd0ff';
+  ctx.fillRect(x - 1, y - 1, 3, 3);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x, y, 1, 1);
+}
+
+// A big pixel title that pops over the game: VICTORY!, LEVEL 12, NEW BADGE!
+let flourishTimer = null;
+// art is a badge, or a supply or cosmetic (anything with a kind)
+function flourish(title, subtitle = '', art = null) {
+  const box = $('#flourish');
+  $('#flourish-title').textContent = title;
+  $('#flourish-sub').textContent = subtitle;
+  const canvas = $('#flourish-badge');
+  canvas.classList.toggle('hidden', !art);
+  if (art && art.kind) drawCosmetic(canvas, art);
+  else if (art) drawThumb(canvas, art.pixels);
+  box.classList.remove('hidden', 'show');
+  void box.offsetWidth;   // restarts the pop animation
+  box.classList.add('show');
+  clearTimeout(flourishTimer);
+  flourishTimer = setTimeout(() => box.classList.add('hidden'), 1700);
+}
+
 function floatText(x, y, text, color, life = 1000) {
   if (!scene) return;
   scene.floaters.push({ x, y, text, color, born: performance.now(), life });
@@ -3317,6 +4898,10 @@ function drawParticles(now) {
   const s = scene;
   s.particles = s.particles.filter((p) => now - p.born < p.life);
   for (const p of s.particles) {
+    if (p.homing) {
+      drawHomingShard(p, now);
+      continue;
+    }
     const t = (now - p.born) / 1000;
     const x = Math.round(p.x + p.vx * t);
     const y = Math.round(p.y + p.vy * t + 0.5 * p.gravity * t * t);
@@ -3346,6 +4931,11 @@ function ambience(now) {
     s.timers[name] = now + ms * (0.7 + Math.random() * 0.6);
     return true;
   };
+
+  // past bedtime, your hero gets visibly sleepy
+  if (every('yawn', 5000) && !s.hero.hidden && pastBedtime()) {
+    drift(s.hero.rx * TILE + 12, s.hero.ry * TILE - 2, { text: 'z', color: '#b58cff', vy: -8, life: 1400 });
+  }
 
   if (s.type === 'camp') {
     const fire = s.props.find((p) => p.kind === 'fire');
@@ -3433,8 +5023,9 @@ function drawLighting(now, camX, camY) {
   if (s.type === 'camp') {
     const fireLight = lights[0];
     const glow = ctx.createRadialGradient(fireLight.x, fireLight.y, 0, fireLight.x, fireLight.y, fireLight.r);
-    glow.addColorStop(0, `rgba(255, 150, 80, ${0.18 * nightLevel(now)})`);
-    glow.addColorStop(1, 'rgba(255, 150, 80, 0)');
+    const tint = hexRgb(fireColors()[1]);
+    glow.addColorStop(0, `rgba(${tint}, ${0.18 * nightLevel(now)})`);
+    glow.addColorStop(1, `rgba(${tint}, 0)`);
     ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = glow;
     ctx.fillRect(fireLight.x - fireLight.r, fireLight.y - fireLight.r, fireLight.r * 2, fireLight.r * 2);
@@ -3445,9 +5036,10 @@ function drawLighting(now, camX, camY) {
 function render(now) {
   const s = scene;
   ctx.imageSmoothingEnabled = false;
-  const shake = !reduceMotion && now < s.shakeUntil ? Math.round(Math.random() * 4 - 2) : 0;
-  const camX = Math.round(camera.x) + shake;
-  const camY = Math.round(camera.y);
+  const shaking = !reduceMotion && now < s.shakeUntil;
+  const power = s.shakePower || 2;
+  const camX = Math.round(camera.x) + (shaking ? Math.round(Math.random() * power * 2 - power) : 0);
+  const camY = Math.round(camera.y) + (shaking && power > 2 ? Math.round(Math.random() * 2 - 1) : 0);
 
   drawBackdrop(now, camY);
   ctx.save();
@@ -3493,10 +5085,16 @@ function render(now) {
 
   drawLighting(now, camX, camY);
 
+  if (!reduceMotion && now < (s.flashScreenUntil || 0)) {
+    ctx.fillStyle = `rgba(255, 255, 240, ${(0.75 * (s.flashScreenUntil - now)) / 240})`;
+    ctx.fillRect(0, 0, view.width, view.height);
+  }
+
   ctx.save();
   ctx.translate(-camX, -camY);
   drawLabels(now);
   ctx.restore();
+  if (s.dream) drawDream(now);
 }
 
 function drawMinimap() {
@@ -3678,7 +5276,7 @@ function drawPortrait(portrait) {
   const canvas = $('#talk-portrait');
   canvas.classList.toggle('hidden', !portrait);
   if (!portrait) return;
-  drawThumb(canvas, portrait === 'fire' ? FIRE_ART : portrait);
+  drawThumb(canvas, portrait === 'fire' ? fireArt() : portrait);
 }
 
 function showLine() {
@@ -3808,14 +5406,22 @@ function isBusy() {
 // HUD, dock and panels
 // ===============================================================
 function renderHud() {
-  drawThumb($('#hud-portrait'), state.profile.sprite);
+  drawThumb($('#hud-portrait'), heroSprite());
   $('#hud-name').textContent = state.profile.name || 'Hero';
   $('#energy-bar').style.width = `${state.energy}%`;
 
   const chips = [];
-  chips.push(state.energy >= 100 ? '<span class="chip good">Rested</span>' : '<span class="chip warn">Tired</span>');
+  const restClass = state.energy >= 100 ? 'good' : state.energy >= 85 ? '' : 'warn';
+  chips.push(`<span class="chip ${restClass}" title="${restWord(state.energy)}">Rest ${state.energy}%</span>`);
+  if (state.bedtimeBonus) chips.push('<span class="chip good">Bedtime +10%</span>');
   if (state.bonus) chips.push('<span class="chip good">Camp +20%</span>');
-  chips.push(`<span class="chip" title="Level">Lv ${state.level}</span>`);
+  const badge = badgeFor(state.level);
+  chips.push(`<span class="chip lv" title="${badge.name} badge"><img class="badge-icon" src="${badgeUrl(badge)}" alt="">Lv ${state.level}</span>`);
+  const ranks = campRanks();
+  if (ranks.length > 1) {
+    const me = ranks.find((person) => person.isYou);
+    chips.push(`<span class="chip${me.rank === 1 ? ' good' : ''}" title="Your rank at camp">#${me.rank} at camp</span>`);
+  }
   chips.push(`<span class="chip" title="Dream shards">${state.shards} shards</span>`);
   $('#hud-chips').innerHTML = chips.join('');
 
@@ -3826,12 +5432,12 @@ function renderHud() {
   } else {
     const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     const live = inRealCamp() ? ` · ${campData.players.filter((p) => p.online).length} here` : '';
-    place.innerHTML = `<b>Camp${live}</b>${time} · bed ${formatTime(state.bedtime)}`;
+    place.innerHTML = `<b>Camp${live}</b>${time} · bed ${formatTime(tonightsBedtime())}`;
   }
 }
 
 function dockIcon(name) {
-  if (name === 'hero') return thumbCanvas(state.profile.sprite, 16);
+  if (name === 'hero') return thumbCanvas(heroSprite(), 16);
   const canvas = makeCanvas(8, 8);
   drawThumb(canvas, ICONS[name]);
   return canvas;
@@ -3847,6 +5453,7 @@ function renderDock() {
   if (scene.type === 'dungeon') {
     buttons = [
       ['seek', scene.stairs ? 'Stairs' : 'Find boss', autoWalk],
+      ...(state.items.lantern > 0 && !scene.lantern ? [['lantern', `Lantern (${state.items.lantern})`, useLantern]] : []),
       ['party', 'Camp', leaveDungeon],
       ['tasks', 'Tasks', () => openPanel('tasks')],
       ['settings', 'Options', () => openPanel('settings')]
@@ -3859,6 +5466,8 @@ function renderDock() {
     ];
   } else {
     buttons = [
+      ...(state.chest ? [['chest', 'Chest', () => walkTo(CHEST_SPOT.x, CHEST_SPOT.y), 'primary pulse']] : []),
+      ...(bedtimeNear() ? [['night', 'Lights out', lightsOut, 'primary wide pulse']] : []),
       ['tasks', 'Tasks', () => openPanel('tasks')],
       ['night', 'Night', () => openPanel('night')],
       ['party', 'Camp', () => openPanel('party')],
@@ -3887,6 +5496,8 @@ const PANELS = {
   night: { element: '#panel-night', render: renderNight },
   party: { element: '#panel-party', render: renderParty },
   journal: { element: '#panel-journal', render: renderJournal },
+  prep: { element: '#panel-prep', render: renderPrep },
+  shop: { element: '#panel-shop', render: renderShop },
   hero: { element: '#panel-hero', render: () => openEditor() },
   settings: { element: '#panel-settings', render: renderSettings }
 };
@@ -3989,19 +5600,44 @@ $('#task-list').addEventListener('click', (event) => {
 
 // ----- night -----
 function bedtimeCountdown() {
-  if (state.tonight) return state.tonight.you ? "You're tucked in. Press Wake up in the morning." : 'You checked in late. Rest up, tomorrow is a fresh start.';
+  if (state.tonight) {
+    const since = new Date(state.tonight.sleptAt || Date.now());
+    const goalReached = new Date(since.getTime() + state.sleepGoal * 3600000);
+    return `In bed since ${timeOf(since)}. Your ${goalText(state.sleepGoal)} goal takes you to about ${timeOf(goalReached)}.`;
+  }
   const offset = minutesPastBedtime();
-  if (offset < -EARLY_WINDOW) return `Bedtime in ${formatDuration(-offset)}.`;
-  if (offset < 0) return `Bedtime in ${formatDuration(-offset)}. Turning in now counts as on time!`;
+  if (offset < -EARLY_WINDOW) return `Goal bedtime in ${formatDuration(-offset)}.`;
+  if (offset < 0) return `Goal bedtime in ${formatDuration(-offset)}. Turning in now counts as on time!`;
   if (offset <= ON_TIME_WINDOW) return `It's bedtime! ${ON_TIME_WINDOW - offset} min left to count as on time.`;
-  return "Past bedtime. You can still turn in, it's never too late for some sleep.";
+  return "Past your goal bedtime. It's never too late for some sleep, and the hours count most.";
+}
+
+// when you'd wake up if you went to bed at your goal bedtime (or now, once it's passed)
+function wakePlan() {
+  const goal = goalText(state.sleepGoal);
+  const offset = minutesPastBedtime();
+  if (offset > 0) {
+    const wake = new Date(Date.now() + state.sleepGoal * 3600000);
+    return `Going to bed now, your ${goal} goal means waking around ${timeOf(wake)}.`;
+  }
+  const bed = new Date(Date.now() - offset * 60000);
+  const wake = new Date(bed.getTime() + state.sleepGoal * 3600000);
+  return `In bed by ${timeOf(bed)} for your ${goal} goal means waking around ${timeOf(wake)}.`;
 }
 
 function renderNight() {
-  $('#bedtime').value = state.bedtime;
+  const tonightDay = nightDay(state.tonight ? state.tonight.night : nightKey(new Date()));
+  $('#sleep-goal').value = String(state.sleepGoal);
+  document.querySelectorAll('#bedtimes input').forEach((input) => {
+    const day = Number(input.dataset.day);
+    if (document.activeElement !== input) input.value = state.bedtimes[day];
+    input.closest('label').classList.toggle('tonight', day === tonightDay);
+  });
   $('#force-row').classList.toggle('hidden', !state.settings.demo);
   $('#force-result').value = state.settings.forceResult;
+  $('#force-hours').value = state.settings.forceHours;
   $('#countdown').textContent = bedtimeCountdown();
+  $('#wake-plan').textContent = state.tonight ? '' : wakePlan();
   $('#lights-out').classList.toggle('hidden', Boolean(state.tonight));
   $('#lights-out').disabled = Boolean(state.fight);
   $('#wake-up').classList.toggle('hidden', !state.tonight);
@@ -4020,10 +5656,154 @@ function renderNight() {
   renderHistory();
 }
 
+// ----- market stall -----
+function gainShards(count) {
+  state.shards += count;
+  save();
+  renderHud();
+  if (!state.shopHinted && state.shards >= 5) {
+    state.shopHinted = true;
+    save();
+    toast('You can spend dream shards at the market stall by the campfire.');
+  }
+}
+
+function renderShop() {
+  $('#shop-shards').textContent = `You have ${state.shards} dream shard${state.shards === 1 ? '' : 's'}.`;
+  const box = $('#shop-list');
+  box.innerHTML = '';
+  const sections = [
+    ['Supplies', SUPPLIES],
+    ...COSMETIC_KINDS.map(([kind, title]) => [title, COSMETICS.filter((item) => item.kind === kind)])
+  ];
+  for (const [title, items] of sections) {
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const list = document.createElement('ul');
+    list.className = 'list';
+    items.forEach((item) => list.append(shopRow(item)));
+    box.append(heading, list);
+  }
+}
+
+function shopRow(item) {
+  const li = document.createElement('li');
+  const supply = item.kind === 'item';
+  const owned = !supply && state.owned.includes(item.id);
+  const using = !supply && state.look[item.kind] === item.id;
+  let action;
+  let note = '';
+  if (supply) {
+    note = ` You have ${state.items[item.id]}.`;
+  } else if (using) {
+    note = ' In use.';
+  } else if (owned) {
+    note = ' Yours.';
+  } else if (item.from) {
+    note = item.from === 'chest' ? ' Only found in morning dream chests.' : ' Won by hitting a weekly camp goal.';
+    li.classList.add('locked');
+  }
+
+  if (!owned && item.price) {
+    action = `<button class="small primary" data-buy="${item.id}" ${state.shards < item.price ? 'disabled' : ''}>Buy · ${item.price}</button>`;
+  } else if (!owned) {
+    action = `<span class="chip">${item.from === 'chest' ? 'Dream chest' : 'Camp goal'}</span>`;
+  } else if (using) {
+    action = `<button class="small" data-kind="${item.kind}" data-use="">${item.kind === 'hat' ? 'Take off' : 'Stop using'}</button>`;
+  } else {
+    action = `<button class="small primary" data-kind="${item.kind}" data-use="${item.id}">${item.kind === 'hat' ? 'Wear' : 'Use'}</button>`;
+  }
+
+  li.innerHTML = `<div class="info"><span class="name"></span><span class="meta"></span></div><div class="actions">${action}</div>`;
+  li.querySelector('.name').textContent = item.name;
+  li.querySelector('.meta').textContent = item.text + note;
+  li.prepend(cosmeticThumb(item));
+  return li;
+}
+
+const BOUGHT_LINES = {
+  item: (item) => `Bought ${item.one}.`,
+  hat: (item) => `You put on the ${item.name}. Looking sharp.`,
+  pet: (item) => `The ${item.name} joins you. It already looks proud of you.`,
+  tent: (item) => `You pitched the ${item.name}. Cozy.`
+};
+
+$('#shop-list').addEventListener('click', (event) => {
+  const buy = event.target.closest('[data-buy]');
+  const use = event.target.closest('[data-kind]');
+  if (buy) {
+    const item = [...SUPPLIES, ...COSMETICS].find((i) => i.id === buy.dataset.buy);
+    if (!item || !item.price || state.shards < item.price) return;
+    state.shards -= item.price;
+    if (item.kind === 'item') {
+      state.items[item.id]++;
+    } else {
+      state.owned.push(item.id);
+      state.look[item.kind] = item.id;
+    }
+    save();
+    playSound('pickup');
+    $('#shop-message').textContent = BOUGHT_LINES[item.kind](item);
+    if (item.kind !== 'item') refreshHero();
+  }
+  if (use) {
+    state.look[use.dataset.kind] = use.dataset.use || null;
+    save();
+    refreshHero();
+  }
+  renderShop();
+  renderHud();
+});
+
+// after a change of look: redraw your hero everywhere and tell the camp
+function refreshHero() {
+  if (scene) scene.hero.frames = [heroSprite()];
+  pushProfile();
+  renderDock();
+}
+
+function useLantern() {
+  if (!scene || scene.type !== 'dungeon' || scene.lantern || state.items.lantern < 1) return;
+  state.items.lantern--;
+  scene.lantern = true;
+  save();
+  updateVisibility();
+  drawMinimap();
+  playSound('artifact');
+  log('The lantern oil flares up. The whole floor is lit!');
+  renderDock();
+}
+
 // ----- journal -----
 function renderJournal() {
   const found = state.artifacts.length;
-  $('#journal-progress').textContent = `Level ${state.level} · ${found} of ${ARTIFACTS.length} of Wren's things found`;
+  const tier = badgeTier(state.level);
+  const badge = BADGES[tier];
+  const next = BADGES[tier + 1];
+  drawThumb($('#journal-badge-art'), badge.pixels);
+  $('#journal-badge-name').textContent = `Level ${state.level} · ${badge.name} badge`;
+  if (next) {
+    const toGo = (tier + 1) * LEVELS_PER_BADGE - state.level;
+    $('#journal-badge-next').textContent = `${toGo} level${toGo === 1 ? '' : 's'} to the ${next.name} badge`;
+    $('#journal-badge-bar').style.width = `${((state.level % LEVELS_PER_BADGE) / LEVELS_PER_BADGE) * 100}%`;
+  } else {
+    $('#journal-badge-next').textContent = 'You hold every badge. Wren would be proud.';
+    $('#journal-badge-bar').style.width = '100%';
+  }
+
+  const strip = $('#badge-strip');
+  strip.innerHTML = '';
+  BADGES.forEach((each, i) => {
+    const icon = thumbCanvas(each.pixels, 27);
+    icon.title = `${each.name} · level ${Math.max(1, i * LEVELS_PER_BADGE)}`;
+    if (i > tier) icon.classList.add('locked');
+    strip.append(icon);
+  });
+
+  const target = Math.max(state.level, ARTIFACT_EVERY * (found + 1));
+  $('#journal-progress').textContent = found >= ARTIFACTS.length
+    ? `All ${ARTIFACTS.length} found. The story is complete.`
+    : `${found} of ${ARTIFACTS.length} found · the next one turns up around level ${target}`;
 
   const list = $('#journal-list');
   list.innerHTML = '';
@@ -4032,7 +5812,10 @@ function renderJournal() {
     const isFound = state.artifacts.includes(artifact.id);
     li.innerHTML = '<div class="info"><span class="name"></span><span class="meta"></span><p class="story"></p></div>';
     li.querySelector('.name').textContent = isFound ? artifact.name : '???';
-    li.querySelector('.meta').textContent = isFound ? `Found on level ${i + 1}` : `Clear level ${i + 1} to find it`;
+    const foundOn = state.foundAt[artifact.id];
+    li.querySelector('.meta').textContent = isFound
+      ? (foundOn ? `Found on level ${foundOn}` : 'Found')
+      : i === found ? `Around level ${Math.max(state.level, ARTIFACT_EVERY * (i + 1))}` : 'Somewhere deeper';
     li.querySelector('.story').textContent = isFound ? artifact.text.join(' ') : '';
     if (isFound) li.prepend(thumbCanvas(artifact.art));
     else li.classList.add('locked');
@@ -4045,6 +5828,93 @@ function renderJournal() {
 }
 
 // ----- camp and friends -----
+function renderGoal() {
+  const goal = campGoal();
+  $('#goal-section').classList.toggle('hidden', !goal);
+  if (!goal) return;
+  drawCosmetic($('#goal-art'), goal.reward);
+  $('#goal-reward').textContent = goal.claimed ? `Done! ${goal.reward.name} is yours.` : `Prize: ${goalPrize(goal)}`;
+  $('#goal-floors').textContent = `${goal.floors} / ${goal.floorTarget}`;
+  $('#goal-nights').textContent = `${goal.nights} / ${goal.nightTarget}`;
+  $('#goal-floors-bar').style.width = `${Math.min(100, (goal.floors / goal.floorTarget) * 100)}%`;
+  $('#goal-nights-bar').style.width = `${Math.min(100, (goal.nights / goal.nightTarget) * 100)}%`;
+  const days = goal.daysLeft === 1 ? 'Last day of the week!' : `${goal.daysLeft} days left.`;
+  const each = `${goal.each.floors} floor${goal.each.floors === 1 ? '' : 's'} and ${goal.each.nights} good night${goal.each.nights === 1 ? '' : 's'} each`;
+  const setBy = goal.each.by ? `, set by ${goal.each.by}` : '';
+  $('#goal-meta').textContent = goal.claimed
+    ? `A new goal starts on Monday. This week: ${each}${setBy}.`
+    : `${days} Target: ${each}${setBy}. A good night means meeting your sleep goal.`;
+}
+
+function closeGoalEditor() {
+  $('#goal-edit').classList.add('hidden');
+  $('#goal-change').classList.remove('hidden');
+}
+
+for (let n = 1; n <= MAX_GOAL_FLOORS; n++) $('#goal-floors-input').append(new Option(String(n), String(n)));
+for (let n = 1; n <= 7; n++) $('#goal-nights-input').append(new Option(String(n), String(n)));
+
+$('#goal-change').addEventListener('click', () => {
+  const each = goalTargets();
+  $('#goal-floors-input').value = String(each.floors);
+  $('#goal-nights-input').value = String(each.nights);
+  $('#goal-edit').classList.remove('hidden');
+  $('#goal-change').classList.add('hidden');
+});
+$('#goal-cancel').addEventListener('click', closeGoalEditor);
+$('#goal-save').addEventListener('click', async () => {
+  const floors = Number($('#goal-floors-input').value);
+  const nights = Number($('#goal-nights-input').value);
+  closeGoalEditor();
+  if (!state.camp) {
+    state.goalTargets = { floors, nights };
+    save();
+    partyMessage('Goal updated.');
+    renderParty();
+    return;
+  }
+  if (!serverOnline) {
+    partyMessage("Can't reach the camp right now. Try again in a moment.");
+    return;
+  }
+  try {
+    const data = await api(`/camps/${state.camp.code}/goal`, { ...auth(), floors, nights });
+    applyCamp(data.camp);
+    partyMessage('Goal updated for the whole camp.');
+  } catch (err) {
+    partyMessage(err.message);
+  }
+});
+
+function renderRanks() {
+  const ranks = campRanks();
+  const list = $('#ranks');
+  list.innerHTML = '';
+  for (const person of ranks) {
+    const li = document.createElement('li');
+    if (person.isYou) li.classList.add('me');
+    if (person.rank === 1 && ranks.length > 1) li.classList.add('first');
+    li.innerHTML = '<span class="rank"></span><div class="info"><span class="name"></span><span class="meta"></span></div>';
+    li.querySelector('.rank').textContent = `#${person.rank}`;
+    li.querySelector('.name').textContent = person.name;
+    li.querySelector('.meta').textContent = `Level ${person.level} · ${badgeFor(person.level).name}`;
+    li.insertBefore(thumbCanvas(badgeFor(person.level).pixels, 27), li.querySelector('.info'));
+    list.append(li);
+  }
+
+  const me = ranks.find((person) => person.isYou);
+  const above = ranks.filter((person) => person.level > me.level).sort((a, b) => a.level - b.level)[0];
+  const tied = ranks.filter((person) => !person.isYou && person.level === me.level).map((person) => person.name);
+  let nudge;
+  if (ranks.length < 2) nudge = 'Invite friends to see who climbs highest.';
+  else if (above) {
+    const gap = above.level - me.level + 1;
+    nudge = `${gap} level${gap === 1 ? '' : 's'} to pass ${above.name}. That's ${gap === 1 ? 'one sprint' : `${gap} sprints`}.`;
+  } else if (tied.length) nudge = `Tied for first with ${tied.join(' and ')}. One more floor breaks the tie.`;
+  else nudge = `You're leading the camp by ${me.level - ranks[1].level} level${me.level - ranks[1].level === 1 ? '' : 's'}. Keep the fire going!`;
+  $('#rank-nudge').textContent = nudge;
+}
+
 function renderParty() {
   const inCamp = Boolean(state.camp);
   $('#camp-offline').classList.toggle('hidden', serverOnline || inCamp);
@@ -4061,6 +5931,9 @@ function renderParty() {
     $('#live-status').textContent = liveStatus === 'live' ? '· live' : liveStatus === 'connecting' ? '· connecting...' : '· offline, retrying';
   }
 
+  renderGoal();
+  renderRanks();
+
   const list = $('#members');
   list.innerHTML = '';
   getCampers().slice(1).forEach((camper) => {
@@ -4075,7 +5948,7 @@ function renderParty() {
         <button class="small" data-bed="${escapeHtml(camper.id)}">Bedtime nudge</button>
       </div>`;
     li.querySelector('.name').textContent = camper.name;
-    li.querySelector('.meta').textContent = camper.practice ? describeCamper(camper) : `Lv ${camper.level || 1} · ${describeCamper(camper)}`;
+    li.querySelector('.meta').textContent = `Lv ${camper.level || 1} · ${describeCamper(camper)}`;
     if (camper.practice) li.querySelector('.actions').remove();
     li.prepend(thumbCanvas(camper.sprite));
     list.append(li);
@@ -4153,7 +6026,12 @@ $('#focus-calm').addEventListener('click', () => {
   $('#focus-calm').setAttribute('aria-pressed', state.settings.calm);
 });
 $('#focus-retreat').addEventListener('click', () => {
-  if (confirm('Retreat from this fight? No damage is dealt, and the monster keeps its HP.')) retreat();
+  if (!state.fight) return;
+  const kept = state.items.bookmark > 0 ? bookmarkHit(state.fight) : 0;
+  const question = kept > 0
+    ? `Stop here? Your Bookmark keeps the ${kept} damage from the minutes you've done.`
+    : 'Retreat from this fight? No damage is dealt, and the monster keeps its HP.';
+  if (confirm(question)) retreat();
 });
 
 // ===============================================================
@@ -4338,7 +6216,7 @@ function saveHero() {
   state.profile.sprite = editor.pixels.map((value) => value.toString(16)).join('');
   state.profile.ready = true;
   save();
-  if (scene) scene.hero.frames = [state.profile.sprite];
+  if (scene) scene.hero.frames = [heroSprite()];
   pushProfile();
   $('#panel-hero').close();
   playSound('cheer');
@@ -4429,7 +6307,29 @@ const SOUNDS = {
   buzz: () => tone(180, 0, 0.12, { type: 'sawtooth', volume: 0.02, slideTo: 140 }),
   blip: () => tone(note(79), 0, 0.03, { volume: 0.01 }),
   lightsOut: () => [79, 76, 72, 67].forEach((n, i) => tone(note(n), i * 0.25, 0.45, { type: 'triangle', volume: 0.06 })),
-  wake: () => [67, 72, 76, 79, 84].forEach((n, i) => tone(note(n), i * 0.15, 0.35, { type: 'triangle', volume: 0.06 }))
+  wake: () => [67, 72, 76, 79, 84].forEach((n, i) => tone(note(n), i * 0.15, 0.35, { type: 'triangle', volume: 0.06 })),
+  rumble: () => {
+    tone(70, 0, 0.9, { type: 'sawtooth', volume: 0.035, slideTo: 45 });
+    tone(110, 0.05, 0.8, { type: 'square', volume: 0.015, slideTo: 70 });
+  },
+  explode: () => {
+    tone(320, 0, 0.45, { type: 'sawtooth', volume: 0.05, slideTo: 35 });
+    tone(note(43), 0, 0.5, { type: 'square', volume: 0.035, slideTo: note(31) });
+  },
+  coin: () => tone(note(88 + Math.floor(Math.random() * 5)), 0, 0.07, { volume: 0.02 }),
+  chest: () => {
+    tone(140, 0, 0.12, { type: 'square', volume: 0.03, slideTo: 220 });
+    [72, 79, 84, 88].forEach((n, i) => tone(note(n), 0.12 + i * 0.07, 0.25, { type: 'triangle', volume: 0.05 }));
+  },
+  victory: () => {
+    [[72, 0], [72, 0.12], [72, 0.24], [76, 0.36], [79, 0.6], [76, 0.78], [84, 0.92]].forEach(([n, t]) => tone(note(n), t, 0.18, { volume: 0.04 }));
+    [[48, 0], [55, 0.36], [60, 0.6]].forEach(([n, t]) => tone(note(n), t, 0.3, { type: 'triangle', volume: 0.06 }));
+  },
+  levelup: () => [67, 71, 74, 79, 83, 86].forEach((n, i) => tone(note(n), i * 0.06, 0.2, { type: 'triangle', volume: 0.05 })),
+  badge: () => {
+    [72, 76, 79, 84, 88, 91].forEach((n, i) => tone(note(n), i * 0.09, 0.4, { type: 'triangle', volume: 0.05 }));
+    tone(note(96), 0.6, 0.6, { type: 'sine', volume: 0.04 });
+  }
 };
 
 function playSound(name) {
@@ -4514,7 +6414,15 @@ function auth() {
 }
 
 function profilePayload() {
-  return { name: state.profile.name || 'Sleeper', sprite: state.profile.sprite, bedtime: state.bedtime, level: state.level };
+  return {
+    name: state.profile.name || 'Sleeper',
+    sprite: heroSprite(),
+    bedtime: tonightsBedtime(),
+    sleepGoal: state.sleepGoal,
+    level: state.level,
+    pet: state.look.pet || '',
+    tent: state.look.tent || ''
+  };
 }
 
 async function checkServer() {
@@ -4618,6 +6526,7 @@ function applyCamp(camp) {
   campData = camp;
   if (Number.isInteger(camp.version)) campVersion = camp.version;
   if (before) announceChanges(before, camp);
+  refreshLastNight();
   if (scene && scene.type === 'camp') syncCampers();
   renderHud();
   renderOpenPanels();
@@ -4635,6 +6544,14 @@ function announceChanges(before, after) {
       playSound('cheer');
       continue;
     }
+    const oldLevel = old.level || 1;
+    const newLevel = player.level || 1;
+    if (newLevel > oldLevel) {
+      if (oldLevel <= state.level && newLevel > state.level) toast(`${player.name} reached level ${newLevel} and passed you! Rematch?`, 'cheer');
+      else if (newLevel === state.level) toast(`${player.name} caught up with you at level ${newLevel}!`);
+      else if (badgeTier(newLevel) > badgeTier(oldLevel)) toast(`${player.name} earned the ${badgeFor(newLevel).name} badge!`);
+    }
+
     const wasFocusing = old.activity && old.activity.type === 'focus';
     const isFocusing = player.activity && player.activity.type === 'focus';
     if (isFocusing && !wasFocusing && !state.tonight) {
@@ -4645,7 +6562,8 @@ function announceChanges(before, after) {
     if (night) {
       const had = before.nights[night] && before.nights[night][player.id];
       const has = after.nights[night] && after.nights[night][player.id];
-      if (has && !had) toast(has.onTime ? `${player.name} is tucked in. Zzz.` : `${player.name} checked in past bedtime.`);
+      if (has && !had) toast(has.onTime ? `${player.name} is tucked in. Zzz.` : `${player.name} went to bed, a bit past bedtime.`);
+      if (has && had && has.wokeAt && !had.wokeAt) toast(`${player.name} is up after ${formatHours(has.hours)}${has.sleptWell ? '. Well rested!' : '.'}`);
     }
   }
 }
@@ -4671,9 +6589,15 @@ async function sendCheer(to, kind) {
   }
 }
 
-function postLevel(cleared, artifact) {
+function postLevel(cleared, artifact, newBadge) {
   if (!state.camp || !serverOnline) return;
-  api(`/camps/${state.camp.code}/level`, { ...auth(), level: cleared, artifact: artifact ? artifact.name : '' }).catch(() => {});
+  api(`/camps/${state.camp.code}/level`, {
+    ...auth(),
+    level: cleared,
+    tzOffset: new Date().getTimezoneOffset(),   // so the floor counts toward your week
+    artifact: artifact ? artifact.name : '',
+    badge: newBadge ? newBadge.name : ''
+  }).catch(() => {});
 }
 
 function postSlain(monster) {
@@ -4806,13 +6730,34 @@ $('#hero-card').addEventListener('click', () => {
   if (!isBusy() || document.querySelector('dialog[open]')) openPanel('hero');
 });
 
-$('#bedtime').addEventListener('change', (event) => {
-  if (!event.target.value) return;
-  state.bedtime = event.target.value;
+$('#bedtimes').addEventListener('change', (event) => {
+  const input = event.target.closest('input[data-day]');
+  if (!input || !input.value) return;
+  state.bedtimes[Number(input.dataset.day)] = input.value;
+  afterBedtimeChange();
+});
+$('#same-bedtime').addEventListener('click', () => {
+  state.bedtimes = Array(7).fill(tonightsBedtime());
+  afterBedtimeChange();
+});
+function afterBedtimeChange() {
   save();
   pushProfile();
   renderNight();
   renderHud();
+  renderDock();
+}
+$('#sleep-goal').addEventListener('change', (event) => {
+  const goal = Number(event.target.value);
+  if (!SLEEP_GOALS.includes(goal)) return;
+  state.sleepGoal = goal;
+  save();
+  pushProfile();
+  renderNight();
+});
+$('#force-hours').addEventListener('change', (event) => {
+  state.settings.forceHours = event.target.value;
+  save();
 });
 $('#force-result').addEventListener('change', (event) => {
   state.settings.forceResult = event.target.value;
@@ -4834,8 +6779,12 @@ window.addEventListener('resize', resizeView);
 setInterval(() => {
   checkReminder();
   renderHud();
+  renderDock();   // Lights out joins the dock near bedtime
   if ($('#panel-night').open) $('#countdown').textContent = bedtimeCountdown();
 }, 30 * 1000);
+
+// a camp goal can be finished by a friend while you're just standing around
+setInterval(checkGoal, 2000);
 
 // camp-scene labels show friends' focus timers, so keep the panels fresh too
 setInterval(() => {
@@ -4844,6 +6793,7 @@ setInterval(() => {
 
 async function start() {
   resizeView();
+  catchUpPracticeFriends();
 
   const fightTask = state.fight && state.tasks.find((task) => task.id === state.fight.taskId);
   if (state.fight && !fightTask) state.fight = null;
